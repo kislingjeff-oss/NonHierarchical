@@ -195,6 +195,7 @@ qEl.addEventListener('input',()=>{ curQ=qEl.value.trim().toLowerCase(); clrEl.hi
 clrEl.addEventListener('click',()=>{ qEl.value=""; curQ=""; clrEl.hidden=true; renderList(); qEl.focus(); });
 function setSection(k,scroll){
   curSec=k; chipsEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));
+  closeRec();
   renderList();
   if(scroll){ const h=document.getElementById('library'); h.scrollIntoView(); h.focus({preventScroll:true}); }
 }
@@ -239,6 +240,7 @@ function mdToHtml(md){
   });
   return d.innerHTML;
 }
+function closeRec(){ document.getElementById('reader').innerHTML=""; if(location.hash.startsWith('#read/')) history.replaceState(null,"",location.pathname+location.search); }
 function openRec(slug){
   const r=bySlug[slug]; if(!r) return;
   const meta=[SEC[r.section].name,r.date].filter(Boolean).map(esc).join(" · ");
@@ -249,7 +251,7 @@ function openRec(slug){
     ${r.description?`<p class="rd">${esc(r.description)}</p>`:""}
     <div class="md">${mdToHtml(r.body.replace(/^\s*#\s+.*\n/,m=>r.title.toLowerCase().startsWith(m.replace(/^\s*#\s+/,"").trim().toLowerCase())?"":m))}</div>
   </article>`;
-  document.getElementById('closeR').addEventListener('click',()=>{ R.innerHTML=""; if(location.hash.startsWith('#read/')) history.replaceState(null,"",location.pathname+location.search); });
+  document.getElementById('closeR').addEventListener('click',closeRec);
   R.scrollIntoView({block:'start'});
   document.getElementById('rt').focus({preventScroll:true});
   if(location.hash!=='#read/'+encodeURIComponent(slug)) history.replaceState(null,"","#read/"+encodeURIComponent(slug));
