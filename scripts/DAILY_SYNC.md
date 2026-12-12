@@ -24,3 +24,7 @@ WARNING: Do not push if the next check finds a match. Report the file names inst
 17. Push to `main`.
 
 If Drive does not answer, stop. Make no commit. Report that the copy will try again tomorrow.
+
+## The claude.ai copy
+
+The claude.ai page (slug `d42be47e-a59f-4502-880a-54851d29281b`) is public. When you publish to it, set `shared_live` to `public` and `artifact_title` to the title that `get_artifact` gives ("Meetings without hierarchy"). If you do not, the publish is refused.
