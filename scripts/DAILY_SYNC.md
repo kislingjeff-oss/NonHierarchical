@@ -28,3 +28,7 @@ If Drive does not answer, stop. Make no commit. Report that the copy will try ag
 ## The claude.ai copy
 
 The claude.ai page (slug `d42be47e-a59f-4502-880a-54851d29281b`) is public. When you publish to it, set `shared_live` to `public` and `artifact_title` to the title that `get_artifact` gives ("Meetings without hierarchy"). If you do not, the publish is refused.
+
+## Media folder
+
+Do not delete or change `media/`. Jeff adds files there through the GitHub upload page. `build_site.py` lists every file in `media/` in the Media panel.

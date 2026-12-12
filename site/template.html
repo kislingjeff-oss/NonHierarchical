@@ -166,7 +166,9 @@ const DATA=/*@@BUNDLE_DATA@@*/null;
 const SITE="https://kislingjeff-oss.github.io/NonHierarchical/";
 const onPages=/github\.io$/.test(location.hostname);
 const enc=p=>p.split("/").map(encodeURIComponent).join("/");
-const fileURL=p=>(onPages?"":SITE)+"bundle/"+enc(p);
+const fileURL=f=>(onPages?"":SITE)+(f.dir||"bundle")+"/"+enc(f.path);
+const fTitle=f=>(t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.[a-z0-9]+$/i,"").replace(/[-_]+/g," ").trim());
+const fKind=f=>{const x=(f.name.match(/\.([a-z0-9]+)$/i)||[,""])[1].toLowerCase(); return {pdf:"PDF",mp4:"Video",webm:"Video",mov:"Video",mp3:"Audio",m4a:"Audio",wav:"Audio",pptx:"Slides (download)",ppt:"Slides (download)",html:"web page",htm:"web page",png:"Picture",jpg:"Picture",jpeg:"Picture",webp:"Picture",docx:"Document (download)"}[x]||"File";};
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 const PASTEL=["#F4EADB","#E3EDDA","#E1E6EE","#F1E1DC","#EFE6CF","#E7E2EE","#DDEBE8","#F2E6D6","#E6E3DA"];
@@ -178,10 +180,11 @@ const SEC={
   concepts:{name:"Ideas behind it",short:"Ideas",q:"Why does this matter?",line:"Colonial habits in meetings, learning without taking, and a loose sense of timing."},
   notes:{name:"Draft notes",short:"Notes",q:"Who needs to hear this?",line:"Drafts for Jeff to send to the planning committee and to GPAS."},
   clippings:{name:"Works we cite",short:"Works cited",q:"Who said this first?",line:"Links to the essays and research that the proposal uses."},
+  media:{name:"Media",short:"Media",q:"Want to watch or look?",line:"Videos, slide decks and picture stories about sharing power. Each one opens in a new tab."},
   reading:{name:"Reading lists",short:"Reading",q:"Want to read more?",line:"Longer lists of articles and books on hierarchy and mutual aid."},
   about:{name:"About this bundle",short:"About",q:"How is this kept?",line:"Most of these pages are drafts that Claude wrote at Jeff Kisling's request, for the group to rewrite or set aside. Here are the bundle index and the checking tools."}
 };
-const ORDER=["proposal","covenant","meetings","practices","concepts","notes","clippings","reading"];
+const ORDER=["proposal","covenant","meetings","practices","concepts","notes","clippings","reading","media"];
 const PC={}; ORDER.forEach((k,i)=>PC[k]=PASTEL[i%PASTEL.length]);
 const RECS=((DATA&&DATA.records)||[]).filter(r=>ORDER.includes(r.section)), FILES=((DATA&&DATA.files)||[]).filter(f=>ORDER.includes(f.section));
 const bySlug={}; RECS.forEach(r=>{ bySlug[r.slug]=r; });
@@ -189,10 +192,18 @@ const WIMG=(DATA&&DATA.ways)||{};
 const present=ORDER.filter(k=>RECS.some(r=>r.section===k)||FILES.some(f=>f.section===k));
 
 /* ways in */
+function wayBody(k){ const S=SEC[k];
+  const rs=RECS.filter(r=>r.section===k), fs=FILES.filter(f=>f.section===k);
+  const items=rs.slice(0,3).map(r=>`<li><a href="#read/${encodeURIComponent(r.slug)}">${esc(r.title)}</a></li>`).join('')+
+    (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f)}" target="_blank" rel="noopener">${esc(fTitle(f))}</a></li>`).join(''):"");
+  const n=rs.length+fs.length;
+  return `<p><b>${esc(S.name)}.</b> ${esc(S.line)}</p>
+    <ul>${items}</ul>
+    ${n>3?`<button type="button" class="all" data-s="${k}">See all ${n}</button>`:""}`; }
 document.getElementById('waylist').innerHTML=present.map(k=>{ const S=SEC[k];
   const rs=RECS.filter(r=>r.section===k), fs=FILES.filter(f=>f.section===k);
   const items=rs.slice(0,3).map(r=>`<li><a href="#read/${encodeURIComponent(r.slug)}">${esc(r.title)}</a></li>`).join('')+
-    (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f.path)}" target="_blank" rel="noopener">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," ")))}</a></li>`).join(''):"");
+    (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f)}" target="_blank" rel="noopener">${esc(fTitle(f))}</a></li>`).join(''):"");
   const n=rs.length+fs.length;
   return `<details class="way" name="ways" data-s="${k}" style="--pc:${PC[k]}">
     <summary>${WIMG[k]?`<img class="wimg" src="${WIMG[k]}" alt="">`:""}<h3>${esc(S.q)}</h3></summary>
@@ -228,7 +239,7 @@ function matches(r){
 function renderList(){
   const rs=RECS.filter(matches);
   const fs=FILES.filter(f=>(curSec==="all"||f.section===curSec)&&(!curQ||f.name.toLowerCase().includes(curQ)));
-  document.getElementById('count').textContent=`${curSec==="all"?"":SEC[curSec].name+": "}${rs.length+fs.length} ${(rs.length+fs.length)===1?"page":"pages"}`;
+  document.getElementById('count').textContent=`${curSec==="all"?"":SEC[curSec].name+": "}${rs.length+fs.length} ${curSec==="media"?((rs.length+fs.length)===1?"item":"items"):((rs.length+fs.length)===1?"page":"pages")}`;
   const L=document.getElementById('list');
   if(!rs.length&&!fs.length){ L.innerHTML=`<p class="empty">No page has these words. Try other words.</p>`; return; }
   L.innerHTML=rs.map(r=>`<button type="button" class="rec" data-slug="${esc(r.slug)}" style="--pc:${PC[r.section]}">
@@ -236,9 +247,9 @@ function renderList(){
       <span class="t">${esc(r.title)}</span>
       ${r.description?`<span class="d">${esc(r.description)}</span>`:""}
     </button>`).join('')+
-    fs.map(f=>`<a class="rec" href="${fileURL(f.path)}" target="_blank" rel="noopener" style="--pc:${PC[f.section]}">
-      <span class="m">${esc(SEC[f.section].short)} · ${f.name.toLowerCase().endsWith('.pdf')?"PDF":"web page"}</span>
-      <span class="t">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," ")))}</span>
+    fs.map(f=>`<a class="rec" href="${fileURL(f)}" target="_blank" rel="noopener" style="--pc:${PC[f.section]}">
+      <span class="m">${esc(SEC[f.section].short)} · ${fKind(f)}</span>
+      <span class="t">${esc(fTitle(f))}</span>
       <span class="d">Opens in a new tab.</span>
     </a>`).join('');
 }
@@ -287,6 +298,14 @@ document.querySelectorAll('#waylist details.way').forEach(d=>d.addEventListener(
   else if(curSec===k && !document.querySelector('#waylist details.way[open]')) setSection("all");
 }));
 { const mh=document.querySelector('.masthead'); const setMH=()=>document.documentElement.style.setProperty('--mh',(twoCol()?mh.offsetHeight:0)+'px'); new ResizeObserver(setMH).observe(mh); addEventListener('resize',setMH); setMH(); }
+/* media added on GitHub after the last build */
+if(onPages) fetch("https://api.github.com/repos/kislingjeff-oss/NonHierarchical/contents/media?ref=main").then(r=>r.ok?r.json():[]).then(list=>{
+  let added=0;
+  (Array.isArray(list)?list:[]).forEach(it=>{ if(it.type==="file" && !it.name.startsWith(".") && !FILES.some(f=>f.dir==="media"&&f.path===it.name)){ FILES.push({path:it.name,name:it.name,section:"media",dir:"media"}); added++; } });
+  if(!added) return;
+  const w=document.querySelector('#waylist details.way[data-s="media"] .wbody'); if(w) w.innerHTML=wayBody("media");
+  renderList();
+}).catch(()=>{});
 }
 </script>
 </body>

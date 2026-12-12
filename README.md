@@ -38,3 +38,9 @@ python3 scripts/build_site.py
 
 * Write "active objection" when we speak of refusing harm.
 * Do not take Indigenous practices for our own use unless a Native person offers them.
+
+## Media
+
+Files in `media/` show in the "Want to watch or look?" panel. To add one, drag it onto
+https://github.com/kislingjeff-oss/NonHierarchical/upload/main/media and select "Commit changes".
+The page lists new media files at once; the next build adds them to the built-in list. Keep each file under 100 MB.

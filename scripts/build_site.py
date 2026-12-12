@@ -129,6 +129,11 @@ def main():
                 with open(os.path.join(wdir, n), "rb") as f:
                     ways[k] = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode("ascii")
     data["ways"] = ways
+    mdir = os.path.join(ROOT, "media")
+    if os.path.isdir(mdir):
+        for n in sorted(os.listdir(mdir)):
+            if not n.startswith(".") and os.path.isfile(os.path.join(mdir, n)):
+                data["files"].append({"path": n, "name": n, "section": "media", "dir": "media"})
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("/*@@BUNDLE_DATA@@*/null", payload)
     html = html.replace("/*@@HERO_IMG@@*/", hero)
