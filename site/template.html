@@ -38,9 +38,16 @@ p{margin:0}
 .intro{display:grid;gap:12px}
 .intro b{font-weight:600;color:#E4E3E8}
 .note{color:var(--ink-dim);font-size:0.95rem}
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:540px){.ways{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+.left,.right{display:grid;gap:16px;align-content:start}
+.split h2{margin-top:0}
+.right{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-color:#3B3B4E transparent}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.right{position:static;max-height:none;overflow:visible}}
+.ways{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.showall{all:unset;cursor:pointer;font:400 0.85rem var(--mono);color:var(--title);text-decoration:underline;margin-left:8px}
+.showall[hidden]{display:none}
+.showall:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.way.on{outline:3px solid var(--gold);outline-offset:-3px}
 .way{background:var(--pc);color:var(--card-ink);border-radius:18px;padding:22px 20px;display:grid;gap:10px;align-content:start}
 .way h3{margin:0;font:500 1.05rem/1.3 var(--sans)}
 .way p{font-size:1rem;line-height:1.5}
@@ -48,7 +55,7 @@ p{margin:0}
 .way a,.reader a,.list a{color:var(--rust)}
 .way .all{all:unset;cursor:pointer;justify-self:start;font:500 0.95rem var(--sans);background:var(--gold);color:var(--card-ink);border-radius:6px;padding:9px 14px;margin-top:4px}
 .way .all:hover{filter:brightness(1.07)}
-.way .all:focus-visible,.chip:focus-visible,.rec:focus-visible,.x:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.way .all:focus-visible,.rec:focus-visible,.x:focus-visible{outline:3px solid var(--title);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tools input{flex:1 1 280px;font:16px var(--sans);padding:11px 14px;border:0;border-radius:4px;background:#fff;color:#1d1d26}
 .tools input:focus{outline:3px solid var(--title)}
@@ -59,12 +66,8 @@ p{margin:0}
 .clr:hover{background:#ECECF1;color:#1d1d26}
 .clr:focus-visible{outline:3px solid var(--title)}
 .clr[hidden]{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;font:400 0.88rem var(--mono);border:1px solid #3B3B4E;border-radius:6px;padding:8px 12px;color:var(--ink)}
-.chip:hover{border-color:var(--title)}
-.chip[aria-pressed="true"]{background:var(--title);border-color:var(--title);color:#14141F}
 .count{font:300 0.9rem var(--mono);color:var(--ink-dim)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .rec{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:5px;align-content:start;background:var(--pc);color:var(--card-ink);border-radius:14px;padding:14px 16px;transition:transform .15s}
 .rec:hover{transform:translateY(-2px)}
 .rec .m{font:400 0.75rem var(--mono);color:#6B5A4E}
@@ -114,21 +117,25 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
     <p class="note"><span id="built"></span></p>
   </div>
 
-  <h2 id="ways">Ways in</h2>
-  <div class="ways wide" id="waylist"></div>
-
-  <h2 id="library" tabindex="-1">Read the bundle</h2>
-  <div class="tools">
-    <label class="sr" for="q">Find words in the bundle</label>
-    <div class="sbox">
-      <input id="q" type="search" placeholder="Search… for example: facilitation, harm, Zoom" autocomplete="off">
-      <button type="button" class="clr" id="clr" aria-label="Clear the search" title="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-    </div>
+  <div class="split wide">
+    <section class="left" aria-labelledby="ways">
+      <h2 id="ways">Ways in</h2>
+      <div class="ways" id="waylist"></div>
+    </section>
+    <section class="right" id="right" aria-labelledby="library">
+      <h2 id="library" tabindex="-1">Read the bundle</h2>
+      <div class="tools">
+        <div class="sbox">
+          <label class="sr" for="q">Find words in the bundle</label>
+          <input id="q" type="search" placeholder="Search… for example: facilitation, harm, Zoom" autocomplete="off">
+          <button type="button" class="clr" id="clr" aria-label="Clear the search" title="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <p class="count"><span id="count"></span> <button type="button" class="showall" id="showall" hidden>Show all parts</button></p>
+      <div id="reader" aria-live="polite"></div>
+      <div class="list" id="list"></div>
+    </section>
   </div>
-  <div class="chips" id="secchips" role="group" aria-label="Parts of the bundle"></div>
-  <p class="count" id="count"></p>
-  <div id="reader" class="wide" aria-live="polite"></div>
-  <div class="list wide" id="list"></div>
 
   <footer>
     <p>Most of these pages began as drafts written with Claude at Jeff Kisling's request. The group can rewrite them or set them aside.</p>
@@ -171,7 +178,7 @@ document.getElementById('waylist').innerHTML=present.map(k=>{ const S=SEC[k];
   const items=rs.slice(0,3).map(r=>`<li><a href="#read/${encodeURIComponent(r.slug)}">${esc(r.title)}</a></li>`).join('')+
     (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f.path)}" target="_blank" rel="noopener">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," ")))}</a></li>`).join(''):"");
   const n=rs.length+fs.length;
-  return `<section class="way" style="--pc:${PC[k]}">
+  return `<section class="way" data-s="${k}" style="--pc:${PC[k]}">
     <h3>${esc(S.q)}</h3>
     <p><b>${esc(S.name)}.</b> ${esc(S.line)}</p>
     <ul>${items}</ul>
@@ -181,18 +188,19 @@ document.getElementById('waylist').addEventListener('click',e=>{ const b=e.targe
 
 /* library */
 let curSec="all", curQ="";
-const chipsEl=document.getElementById('secchips');
-chipsEl.innerHTML=`<button type="button" class="chip" data-s="all" aria-pressed="true">All parts</button>`+
-  present.map(k=>`<button type="button" class="chip" data-s="${k}" aria-pressed="false">${esc(SEC[k].short)}</button>`).join('');
-chipsEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setSection(b.dataset.s); });
+const rightEl=document.getElementById('right'), allBtn=document.getElementById('showall');
+const twoCol=()=>matchMedia('(min-width: 861px)').matches;
+function showRight(el){ if(twoCol()){ rightEl.scrollTop=0; const r=rightEl.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*0.5) rightEl.scrollIntoView({block:'start'}); } else el.scrollIntoView({block:'start'}); }
+allBtn.addEventListener('click',()=>setSection("all"));
 const qEl=document.getElementById('q'), clrEl=document.getElementById('clr');
 qEl.addEventListener('input',()=>{ curQ=qEl.value.trim().toLowerCase(); clrEl.hidden=!qEl.value; renderList(); });
 clrEl.addEventListener('click',()=>{ qEl.value=""; curQ=""; clrEl.hidden=true; renderList(); qEl.focus(); });
 function setSection(k,scroll){
-  curSec=k; chipsEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));
+  curSec=k; allBtn.hidden=(k==="all");
+  document.querySelectorAll('.way').forEach(w=>w.classList.toggle('on',w.dataset.s===k));
   closeRec();
   renderList();
-  if(scroll){ const h=document.getElementById('library'); h.scrollIntoView(); h.focus({preventScroll:true}); }
+  if(scroll){ const h=document.getElementById('library'); showRight(h); h.focus({preventScroll:true}); }
 }
 function matches(r){
   if(curSec!=="all"&&r.section!==curSec) return false;
@@ -202,7 +210,7 @@ function matches(r){
 function renderList(){
   const rs=RECS.filter(matches);
   const fs=FILES.filter(f=>(curSec==="all"||f.section===curSec)&&(!curQ||f.name.toLowerCase().includes(curQ)));
-  document.getElementById('count').textContent=`${rs.length} ${rs.length===1?"record":"records"}${fs.length?` and ${fs.length} ${fs.length===1?"file":"files"}`:""}`;
+  document.getElementById('count').textContent=`${curSec==="all"?"":SEC[curSec].name+": "}${rs.length} ${rs.length===1?"record":"records"}${fs.length?` and ${fs.length} ${fs.length===1?"file":"files"}`:""}`;
   const L=document.getElementById('list');
   if(!rs.length&&!fs.length){ L.innerHTML=`<p class="empty">No record has these words. Try other words, or select "All parts".</p>`; return; }
   L.innerHTML=rs.map(r=>`<button type="button" class="rec" data-slug="${esc(r.slug)}" style="--pc:${PC[r.section]}">
@@ -247,7 +255,7 @@ function openRec(slug){
     <div class="md">${mdToHtml(r.body.replace(/^\s*#\s+.*\n/,m=>r.title.toLowerCase().startsWith(m.replace(/^\s*#\s+/,"").trim().toLowerCase())?"":m))}</div>
   </article>`;
   document.getElementById('closeR').addEventListener('click',closeRec);
-  R.scrollIntoView({block:'start'});
+  showRight(R);
   document.getElementById('rt').focus({preventScroll:true});
   if(location.hash!=='#read/'+encodeURIComponent(slug)) history.replaceState(null,"","#read/"+encodeURIComponent(slug));
 }
