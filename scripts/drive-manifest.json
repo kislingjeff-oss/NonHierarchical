@@ -1,0 +1,244 @@
+{
+ "_about": "Map of Google Drive file ids in OKF-non-hierarchical to paths in bundle/. The daily sync task updates it. Files over 20 MB and files named in scripts/publish_filter.py SKIP_FILES are listed but not published.",
+ "drive_root_folder_id": "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj",
+ "last_sync": "2026-12-12T17:00:00Z",
+ "folders": {
+  "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj": "",
+  "1JJTlp0mPSHjs33ifgOA3ZE9Ejdwa5NNi": "AI generated",
+  "17qczCHdr8QAvxg5V8LmzxhYwYEpvFFrg": "AI generated/Notes",
+  "1L5Elw8Z8_R118Gv4T2I2kW4ReH8awSsX": "AI generated/Meetings",
+  "16McARXv27LqXQIl6hKTfRWhB3ousgUL5": "AI generated/Covenant",
+  "1-DsvHp816Rwep36LtjIVJOCZppSfb2In": "AI generated/Proposal",
+  "1oa8yP8_FXtlM5sPyZ72qriVtkZk7D93n": "AI generated/Concepts",
+  "17h51JqSRYNUUlHVnDTpfjXGaMVwJkfYR": "AI generated/Practices",
+  "1w9_GpzUBqDQuAD-1QTkWckPtmNKX-rs4": "Hierarchy",
+  "13s0ujiYRVLLmi4zwh0WoDKKi-9S-9FTK": "references",
+  "12HuvjyLvj45gFELMaq8CRg2hbDtsKstE": "references/validators",
+  "1AwRkcqyQnt17_KqiQ3z4kevWbodLIc9k": "Clippings"
+ },
+ "skip_folders": {
+  "1GRjgW3vnSEJHX7FW6qk4SIgnxb_613_n": ".obsidian"
+ },
+ "files": {
+  "1iDBDv63Jkhp4VSell07w6EdGoKDzyUCN": {
+   "path": "AI generated/Concepts/colonial-habits-in-meetings.md",
+   "modifiedTime": "2026-12-11T22:12:38.002Z",
+   "size": 2810
+  },
+  "1l2JY518GwxF1Xi-ZUa_Fqj25msXPlthC": {
+   "path": "AI generated/Concepts/experiment-calendar-2027.md",
+   "modifiedTime": "2026-12-11T22:12:38.310Z",
+   "size": 1152
+  },
+  "1phGAq6WbPs1bh8BSo4CMl_lOxbyjY7EU": {
+   "path": "AI generated/Concepts/index.md",
+   "modifiedTime": "2026-12-11T22:12:38.608Z",
+   "size": 1292
+  },
+  "1JyC0R01clrk0n6D_hqFqogIaOasbjt7E": {
+   "path": "AI generated/Concepts/learning-without-taking.md",
+   "modifiedTime": "2026-12-11T21:28:00.075Z",
+   "size": 2849
+  },
+  "1ZdlN1KszPoopY3vZ3zYkIm7XKhk5xXSq": {
+   "path": "AI generated/Concepts/lessons-from-qscm.md",
+   "modifiedTime": "2026-12-11T21:50:23.656Z",
+   "size": 5737
+  },
+  "1jenqFxp6emWZKXbj7W66a0zBr6k-weul": {
+   "path": "AI generated/Concepts/questions-for-the-group.md",
+   "modifiedTime": "2026-12-11T21:28:00.183Z",
+   "size": 1165
+  },
+  "1s-bAR-w1ldzaySq_iBHDZbuztx8RYUh7": {
+   "path": "AI generated/Covenant/index.md",
+   "modifiedTime": "2026-12-11T22:12:38.928Z",
+   "size": 416
+  },
+  "142IaaPSZtb_zQTyodroqw9BZOYLsvrWt": {
+   "path": "AI generated/Covenant/meeting-agreement.md",
+   "modifiedTime": "2026-12-12T01:46:39.380Z",
+   "size": 5145
+  },
+  "1pL7e6an2ge8pjr6lVm7lF6XVXgET-Iab": {
+   "path": "AI generated/Meetings/first-meeting-with-the-agreement.md",
+   "modifiedTime": "2026-12-12T01:46:39.720Z",
+   "size": 2886
+  },
+  "1mAa2QPbURnOTmILpZXFmrT7mhpjfGmeP": {
+   "path": "AI generated/Meetings/index.md",
+   "modifiedTime": "2026-12-11T22:12:39.813Z",
+   "size": 391
+  },
+  "1hOgbUXq0fZ5tv1tygmDlWBhezwWxdFKp": {
+   "path": "AI generated/Notes/index.md",
+   "modifiedTime": "2026-12-11T22:21:08.544Z",
+   "size": 444
+  },
+  "11QuqR9tQoV6PfZy6YJh4Q1IoEyzncgVx": {
+   "path": "AI generated/Notes/notes-to-share.md",
+   "modifiedTime": "2026-12-11T22:21:08.265Z",
+   "size": 2738
+  },
+  "1YYWUXm_1smnC9BRHsephvmxDfoXhAtf_": {
+   "path": "AI generated/Practices/fallow-meeting.md",
+   "modifiedTime": "2026-12-11T22:12:40.141Z",
+   "size": 829
+  },
+  "1eKpVjObVAECjZ3F2LcW_MewmMMDV1lJh": {
+   "path": "AI generated/Practices/group-clearness-session.md",
+   "modifiedTime": "2026-12-11T22:12:40.438Z",
+   "size": 916
+  },
+  "1uRLbBz7kgHVEjteiIxGzoGw0SmqDKcuk": {
+   "path": "AI generated/Practices/habit-cards.md",
+   "modifiedTime": "2026-12-11T22:12:40.727Z",
+   "size": 912
+  },
+  "1H2njhZOR0mDFJqyThUUKnhfJN3HNSEMc": {
+   "path": "AI generated/Practices/hands-before-agendas.md",
+   "modifiedTime": "2026-12-11T22:12:41.056Z",
+   "size": 998
+  },
+  "14LtS_8LO128oKdB2lVSXupLrrcyeHuUa": {
+   "path": "AI generated/Practices/index.md",
+   "modifiedTime": "2026-12-11T22:12:41.364Z",
+   "size": 1509
+  },
+  "1Nl1DSWT64XPGU1v0rAIWqRH-uhLnOkin": {
+   "path": "AI generated/Practices/keys-in-pairs-roles-in-seasons.md",
+   "modifiedTime": "2026-12-11T22:12:41.733Z",
+   "size": 991
+  },
+  "16rUX_bhr-jMfsqgOGatcmDSvdCKeOQSi": {
+   "path": "AI generated/Practices/lineage-stories.md",
+   "modifiedTime": "2026-12-11T22:12:42.037Z",
+   "size": 925
+  },
+  "1jhUQJz-JLw1J0-02oaquraAFRJQWkC8c": {
+   "path": "AI generated/Practices/two-watchers.md",
+   "modifiedTime": "2026-12-11T22:12:42.337Z",
+   "size": 971
+  },
+  "1idxwaz5NyZ-ZGQy4h_o5dMAt1MSpyBUV": {
+   "path": "AI generated/Practices/whose-decision-is-this.md",
+   "modifiedTime": "2026-12-11T22:12:42.646Z",
+   "size": 811
+  },
+  "1xVfveQZVk2NHm2MJ_BJiAjheEjjkj4Dz": {
+   "path": "AI generated/Proposal/index.md",
+   "modifiedTime": "2026-12-11T22:12:42.941Z",
+   "size": 485
+  },
+  "1WZZBbD6OLkYIugIXFOyi7PXmGBhAMTRb": {
+   "path": "AI generated/Proposal/unlearning-hierarchy-among-ourselves.md",
+   "modifiedTime": "2026-12-11T22:17:31.742Z",
+   "size": 5383
+  },
+  "1Bsh2aHDmSzlgbHjgKPoBwuui2hDkBLsN": {
+   "path": "AI generated/index.md",
+   "modifiedTime": "2026-12-11T22:21:08.856Z",
+   "size": 444
+  },
+  "1dtJ8LtajfNBPaRNkXlK5JnM8QJ1Dj-TS": {
+   "path": "Clippings/drn-commitments.md",
+   "modifiedTime": "2026-12-11T21:57:36.749Z",
+   "size": 1497
+  },
+  "15sqXQCg9Zmj8vqSDpLrf7DiKusoIarJE": {
+   "path": "Clippings/freeman-tyranny-of-structurelessness.md",
+   "modifiedTime": "2026-12-11T21:27:59.070Z",
+   "size": 1009
+  },
+  "13qWDHmAxZIJpnGnhmX38xedW7iWUMiR4": {
+   "path": "Clippings/index.md",
+   "modifiedTime": "2026-12-11T21:57:37.047Z",
+   "size": 2001
+  },
+  "15ZRtKY1kbbLuCvZp7CUoyn7WLDYRUOy5": {
+   "path": "Clippings/indigenous-action-accomplices-not-allies.md",
+   "modifiedTime": "2026-12-11T21:27:59.211Z",
+   "size": 1118
+  },
+  "1fKJibDdMSFtvAZNVu8NUJBX3JPwceBeO": {
+   "path": "Clippings/neym-qibs-research-findings.md",
+   "modifiedTime": "2026-12-11T21:27:59.320Z",
+   "size": 938
+  },
+  "1rEyalP0VRSza61DT4q3rnrFO7RD9QNx6": {
+   "path": "Clippings/okun-intercept-interview-2023.md",
+   "modifiedTime": "2026-12-11T21:27:59.320Z",
+   "size": 957
+  },
+  "1BK1TKknHmIxzlAetXaqsCBAhrVnSBM3P": {
+   "path": "Clippings/okun-white-supremacy-culture.md",
+   "modifiedTime": "2026-12-11T21:27:59.436Z",
+   "size": 1270
+  },
+  "1twaSLobgVWbsvLygsJ8trE2cKG8wpoR2": {
+   "path": "Clippings/quaker-indian-boarding-schools-guide.md",
+   "modifiedTime": "2026-12-11T21:27:59.569Z",
+   "size": 1060
+  },
+  "10upBoAc0JEzzD4ewG41S5rXNJWXXJuSF": {
+   "path": "Hierarchy/Hierarchy reading list.md",
+   "modifiedTime": "2026-12-12T00:07:22.931Z",
+   "size": 37373
+  },
+  "1MobVczDQOziyghLvUSHZerIcXmwrfijI": {
+   "path": "Hierarchy/How_Meetings_Share_Power_Without_a_Boss.pdf",
+   "modifiedTime": "2026-12-12T00:23:58.529Z",
+   "size": 25804180
+  },
+  "18FGfs2r8DCNDqu3qySQFGlqGI6F2Cv8O": {
+   "path": "Hierarchy/Reading suggestions.md",
+   "modifiedTime": "2026-12-11T23:21:47.147Z",
+   "size": 3377
+  },
+  "1U-EWOvAoRmFcllYxGSI-LS-v43KpmMqN": {
+   "path": "Hierarchy/Unlearning hierarchy among ourselves.pdf",
+   "modifiedTime": "2026-12-12T00:22:36.909Z",
+   "size": 55298
+  },
+  "1vxgO29dQLs6R-BW-gHNsoVhfEZOViIoy": {
+   "path": "Hierarchy/hierarchy-reading-list.html",
+   "modifiedTime": "2026-12-12T00:06:26.624Z",
+   "size": 42062
+  },
+  "1WYgDmQBkX8R727yCxgw97oQNd4Y2xy-w": {
+   "path": "Hierarchy/leadings-reading-list.html",
+   "modifiedTime": "2026-12-11T14:17:33.768Z",
+   "size": 64487
+  },
+  "1dsALYz0TtGbn0MlAzXjBqpLqkW_B6N6d": {
+   "path": "index.md",
+   "modifiedTime": "2026-12-11T21:27:58.054Z",
+   "size": 1824
+  },
+  "1f8-pqz8XEphMACL3cw2lza2qijc0F_8C": {
+   "path": "log.md",
+   "modifiedTime": "2026-12-12T13:15:01.085Z",
+   "size": 7712
+  },
+  "1k5CftjDd6xhG1-V7zliQGq8DUB66cMKy": {
+   "path": "references/index.md",
+   "modifiedTime": "2026-12-11T21:28:00.422Z",
+   "size": 251
+  },
+  "1IFmUujYobkTvVboenOosituXdhICADvW": {
+   "path": "references/validators/index.md",
+   "modifiedTime": "2026-12-11T21:28:00.620Z",
+   "size": 95
+  },
+  "1qnlJ9ST4LbPTKt4FldX94akIHLKRisdf": {
+   "path": "references/validators/okf-reindex.py",
+   "modifiedTime": "2026-12-11T21:28:00.620Z",
+   "size": 17694
+  },
+  "1GvuXbPEc-UI4wec3VlEv5pHqP8dXC_a6": {
+   "path": "references/validators/okf-validate.py",
+   "modifiedTime": "2026-12-11T21:28:00.673Z",
+   "size": 6433
+  }
+ }
+}
