@@ -74,6 +74,8 @@ def main():
             rel = os.path.relpath(path, BUNDLE).replace(os.sep, "/")
             folder = os.path.dirname(rel)
             sec = section_for(folder)
+            if sec == "about":  # bundle index, tools: not for the public page
+                continue
             if not name.endswith(".md"):
                 if name.endswith((".html", ".pdf")):
                     files.append({"path": rel, "name": name, "section": sec})
@@ -94,20 +96,19 @@ def main():
                 tags = [tags]
             records.append({
                 "slug": slug,
-                "path": rel,
                 "section": sec,
                 "title": title,
                 "description": meta.get("description", ""),
-                "type": meta.get("type", ""),
-                "status": meta.get("status", ""),
                 "date": str(meta.get("date", "")),
-                "author": meta.get("author", ""),
                 "tags": tags,
                 "body": body,
             })
+    titles = {r["title"].lower() for r in records}
+    norm = lambda n: os.path.splitext(n)[0].replace("-", " ").lower()
+    files = [f for f in files if norm(f["name"]) not in titles]
     order = {k: i for i, (_, k) in enumerate(SECTIONS)}
     order["about"] = len(order)
-    records.sort(key=lambda r: (order[r["section"]], r["path"]))
+    records.sort(key=lambda r: (order[r["section"]], r["slug"]))
     data = {
         "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "records": records,

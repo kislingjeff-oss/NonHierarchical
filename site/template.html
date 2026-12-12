@@ -101,7 +101,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
     <a href="#start">Start here</a>
     <a href="#ways">Ways in</a>
     <a href="#library">Read the bundle</a>
-    <a href="https://github.com/kislingjeff-oss/NonHierarchical">Files</a>
   </nav>
 </header>
 
@@ -132,7 +131,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
   <div class="list wide" id="list"></div>
 
   <footer>
-    <p>The source is an OKF v0.2 knowledge bundle in Jeff Kisling's Google Drive. A copy goes to the <a href="https://github.com/kislingjeff-oss/NonHierarchical">GitHub repository</a> each day.</p>
+    <p>Most of these pages began as drafts written with Claude at Jeff Kisling's request. The group can rewrite them or set them aside.</p>
     <p>Two rules hold for this work. We write "active objection". We do not take Indigenous practices for our own use unless a Native person offers them.</p>
   </footer>
 </main>
@@ -141,10 +140,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
 <script>
 {
 const DATA=/*@@BUNDLE_DATA@@*/null;
-const REPO="https://github.com/kislingjeff-oss/NonHierarchical";
+const SITE="https://kislingjeff-oss.github.io/NonHierarchical/";
 const onPages=/github\.io$/.test(location.hostname);
 const enc=p=>p.split("/").map(encodeURIComponent).join("/");
-const fileURL=p=>onPages?("bundle/"+enc(p)):(REPO+"/blob/main/bundle/"+enc(p));
+const fileURL=p=>(onPages?"":SITE)+"bundle/"+enc(p);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 const PASTEL=["#F4EADB","#E3EDDA","#E1E6EE","#F1E1DC","#EFE6CF","#E7E2EE","#DDEBE8","#F2E6D6","#E6E3DA"];
@@ -155,13 +154,13 @@ const SEC={
   practices:{name:"Practices to try",short:"Practices",q:"Want something to try?",line:"Small experiments, each written as a question for the group."},
   concepts:{name:"Ideas behind it",short:"Ideas",q:"Why does this matter?",line:"Colonial habits in meetings, learning without taking, and a loose sense of timing."},
   notes:{name:"Draft notes",short:"Notes",q:"Who needs to hear this?",line:"Drafts for Jeff to send to the planning committee and to GPAS."},
-  clippings:{name:"Works we cite",short:"Clippings",q:"Who said this first?",line:"Links to the essays and research that the proposal uses."},
+  clippings:{name:"Works we cite",short:"Works cited",q:"Who said this first?",line:"Links to the essays and research that the proposal uses."},
   reading:{name:"Reading lists",short:"Reading",q:"Want to read more?",line:"Longer lists of articles and books on hierarchy and mutual aid."},
   about:{name:"About this bundle",short:"About",q:"How is this kept?",line:"Most of these pages are drafts that Claude wrote at Jeff Kisling's request, for the group to rewrite or set aside. Here are the bundle index and the checking tools."}
 };
-const ORDER=["proposal","covenant","meetings","practices","concepts","notes","clippings","reading","about"];
+const ORDER=["proposal","covenant","meetings","practices","concepts","notes","clippings","reading"];
 const PC={}; ORDER.forEach((k,i)=>PC[k]=PASTEL[i%PASTEL.length]);
-const RECS=(DATA&&DATA.records)||[], FILES=(DATA&&DATA.files)||[];
+const RECS=((DATA&&DATA.records)||[]).filter(r=>ORDER.includes(r.section)), FILES=((DATA&&DATA.files)||[]).filter(f=>ORDER.includes(f.section));
 const bySlug={}; RECS.forEach(r=>{ bySlug[r.slug]=r; });
 if(DATA) document.getElementById('built').textContent=`Last copied ${DATA.built}.`;
 const present=ORDER.filter(k=>RECS.some(r=>r.section===k)||FILES.some(f=>f.section===k));
@@ -170,7 +169,7 @@ const present=ORDER.filter(k=>RECS.some(r=>r.section===k)||FILES.some(f=>f.secti
 document.getElementById('waylist').innerHTML=present.map(k=>{ const S=SEC[k];
   const rs=RECS.filter(r=>r.section===k), fs=FILES.filter(f=>f.section===k);
   const items=rs.slice(0,3).map(r=>`<li><a href="#read/${encodeURIComponent(r.slug)}">${esc(r.title)}</a></li>`).join('')+
-    (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f.path)}" target="_blank" rel="noopener">${esc(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," "))}</a></li>`).join(''):"");
+    (rs.length<3?fs.slice(0,3-rs.length).map(f=>`<li><a href="${fileURL(f.path)}" target="_blank" rel="noopener">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," ")))}</a></li>`).join(''):"");
   const n=rs.length+fs.length;
   return `<section class="way" style="--pc:${PC[k]}">
     <h3>${esc(S.q)}</h3>
@@ -212,7 +211,7 @@ function renderList(){
     </button>`).join('')+
     fs.map(f=>`<a class="rec" href="${fileURL(f.path)}" target="_blank" rel="noopener" style="--pc:${PC[f.section]}">
       <span class="m">${esc(SEC[f.section].short)} · ${f.name.toLowerCase().endsWith('.pdf')?"PDF":"web page"}</span>
-      <span class="t">${esc(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," "))}</span>
+      <span class="t">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(f.name.replace(/\.(html|pdf)$/i,"").replace(/-/g," ")))}</span>
       <span class="d">Opens in a new tab.</span>
     </a>`).join('');
 }
@@ -237,14 +236,13 @@ function mdToHtml(md){
 }
 function openRec(slug){
   const r=bySlug[slug]; if(!r) return;
-  const meta=[SEC[r.section].name,r.type,r.date].filter(Boolean).map(esc).join(" · ");
+  const meta=[SEC[r.section].name,r.date].filter(Boolean).map(esc).join(" · ");
   const R=document.getElementById('reader');
   R.innerHTML=`<article class="reader">
     <div class="rtop"><span class="meta">${meta}</span><button type="button" class="x" id="closeR">Close</button></div>
     <h3 class="rt" tabindex="-1" id="rt">${esc(r.title)}</h3>
     ${r.description?`<p class="rd">${esc(r.description)}</p>`:""}
     <div class="md">${mdToHtml(r.body.replace(/^\s*#\s+.*\n/,m=>r.title.toLowerCase().startsWith(m.replace(/^\s*#\s+/,"").trim().toLowerCase())?"":m))}</div>
-    <p class="src"><a href="${fileURL(r.path)}" target="_blank" rel="noopener">See the source file</a></p>
   </article>`;
   document.getElementById('closeR').addEventListener('click',()=>{ R.innerHTML=""; if(location.hash.startsWith('#read/')) history.replaceState(null,"",location.pathname+location.search); });
   R.scrollIntoView({block:'start'});
