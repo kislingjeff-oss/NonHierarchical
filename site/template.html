@@ -41,8 +41,15 @@ p{margin:0}
 .split{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
 .left,.right{display:grid;gap:16px;align-content:start}
 .split h2{margin-top:0}
-.right{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-color:#3B3B4E transparent}
-@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.right{position:static;max-height:none;overflow:visible}}
+.split{gap:0}
+.split{align-items:stretch}
+.left,.right{padding-bottom:16px}
+.left{padding-right:28px}
+.lstick{position:sticky;top:0;max-height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#3B3B4E transparent;display:grid;gap:16px;align-content:start;padding-right:6px;padding-bottom:16px}
+.right{padding-left:28px;border-left:1px solid #3B3B4E}
+.chead{position:sticky;top:0;z-index:5;background:var(--bg,#14141F);padding:12px 0 10px;display:grid;gap:12px}
+.chead .count{margin:0}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.left,.right{padding:0;border-left:0}.right{border-top:1px solid #3B3B4E;padding-top:8px;margin-top:20px}.lstick{position:static;max-height:none;overflow:visible}.left .chead{position:static}}
 .ways{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .showall{all:unset;cursor:pointer;font:400 0.85rem var(--mono);color:var(--title);text-decoration:underline;margin-left:8px}
 .showall[hidden]{display:none}
@@ -119,10 +126,13 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
 
   <div class="split wide">
     <section class="left" aria-labelledby="ways">
-      <h2 id="ways">Ways in</h2>
+      <div class="lstick">
+      <div class="chead"><h2 id="ways">Ways in</h2></div>
       <div class="ways" id="waylist"></div>
+      </div>
     </section>
     <section class="right" id="right" aria-labelledby="library">
+      <div class="chead">
       <h2 id="library" tabindex="-1">Read the bundle</h2>
       <div class="tools">
         <div class="sbox">
@@ -132,6 +142,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display
         </div>
       </div>
       <p class="count"><span id="count"></span> <button type="button" class="showall" id="showall" hidden>Show all parts</button></p>
+      </div>
       <div id="reader" aria-live="polite"></div>
       <div class="list" id="list"></div>
     </section>
@@ -190,7 +201,7 @@ document.getElementById('waylist').addEventListener('click',e=>{ const b=e.targe
 let curSec="all", curQ="";
 const rightEl=document.getElementById('right'), allBtn=document.getElementById('showall');
 const twoCol=()=>matchMedia('(min-width: 861px)').matches;
-function showRight(el){ if(twoCol()){ rightEl.scrollTop=0; const r=rightEl.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*0.5) rightEl.scrollIntoView({block:'start'}); } else el.scrollIntoView({block:'start'}); }
+function showRight(el){ if(twoCol()){ const r=rightEl.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*0.5) rightEl.scrollIntoView({block:'start'}); } else el.scrollIntoView({block:'start'}); }
 allBtn.addEventListener('click',()=>setSection("all"));
 const qEl=document.getElementById('q'), clrEl=document.getElementById('clr');
 qEl.addEventListener('input',()=>{ curQ=qEl.value.trim().toLowerCase(); clrEl.hidden=!qEl.value; renderList(); });
