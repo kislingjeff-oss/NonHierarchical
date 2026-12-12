@@ -120,6 +120,15 @@ def main():
         hero = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode("ascii")
     with open(os.path.join(ROOT, "vendor", "marked.min.js"), encoding="utf-8") as f:
         marked = f.read()
+    ways = {}
+    wdir = os.path.join(ROOT, "site", "ways")
+    if os.path.isdir(wdir):
+        for n in sorted(os.listdir(wdir)):
+            k, ext = os.path.splitext(n)
+            if ext.lower() in (".jpg", ".jpeg"):
+                with open(os.path.join(wdir, n), "rb") as f:
+                    ways[k] = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode("ascii")
+    data["ways"] = ways
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("/*@@BUNDLE_DATA@@*/null", payload)
     html = html.replace("/*@@HERO_IMG@@*/", hero)
