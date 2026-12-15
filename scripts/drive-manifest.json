@@ -1,7 +1,7 @@
 {
  "_about": "Map of Google Drive file ids in OKF-non-hierarchical to paths in bundle/. The daily sync task updates it. Files over 20 MB and files named in scripts/publish_filter.py SKIP_FILES are listed but not published.",
  "drive_root_folder_id": "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj",
- "last_sync": "2026-12-12T17:00:00Z",
+ "last_sync": "2026-12-15T10:45:58Z",
  "folders": {
   "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj": "",
   "1JJTlp0mPSHjs33ifgOA3ZE9Ejdwa5NNi": "AI generated",
@@ -14,7 +14,8 @@
   "1w9_GpzUBqDQuAD-1QTkWckPtmNKX-rs4": "Hierarchy",
   "13s0ujiYRVLLmi4zwh0WoDKKi-9S-9FTK": "references",
   "12HuvjyLvj45gFELMaq8CRg2hbDtsKstE": "references/validators",
-  "1AwRkcqyQnt17_KqiQ3z4kevWbodLIc9k": "Clippings"
+  "1AwRkcqyQnt17_KqiQ3z4kevWbodLIc9k": "Clippings",
+  "1yRTk2bfKRKwgTbP2Q4YEqiEvoqp_g81a": "Media"
  },
  "skip_folders": {
   "1GRjgW3vnSEJHX7FW6qk4SIgnxb_613_n": ".obsidian"
@@ -209,6 +210,37 @@
    "path": "Hierarchy/leadings-reading-list.html",
    "modifiedTime": "2026-12-11T14:17:33.768Z",
    "size": 64487
+  },
+  "1cXnUiOcwX86oBEj8SjBIgUqzlIu_RNu2": {
+   "path": "Media/Decolonizing_Starts_With_How_We_Decide.png",
+   "modifiedTime": "2026-12-13T04:18:09.998Z",
+   "size": 5126784
+  },
+  "1D9ghmRwtxGpuo7bLIc9ZgaClXolHZDaO": {
+   "path": "Media/How_Meetings_Share_Power_Without_a_Boss.pdf",
+   "modifiedTime": "2026-12-12T19:15:44.413Z",
+   "size": 25804180
+  },
+  "1VFRuWQZixI79wJfx5rxofLlTnEKbcKly": {
+   "path": "Media/No_Bosses,_Just_Neighbors.pdf",
+   "modifiedTime": "2026-12-12T19:26:51.259Z",
+   "size": 70643666
+  },
+  "1JkM4HBLAXQ41XJX9jQ8UmDXEu8s8LixE": {
+   "path": "Media/The_Geometry_of_Power.mp4",
+   "modifiedTime": "2026-12-12T02:49:44.235Z",
+   "size": 58889356
+  },
+  "1-WYx7cpQvGGnxqdfTFiQ--DStNyTlX4N": {
+   "path": "Media/Unlearning_Hierarchy.mp4",
+   "modifiedTime": "2026-12-12T01:52:25.656Z",
+   "size": 46334512
+  },
+  "13GB7_o1IFejych7XE7DEGTrM8o5mW6jk": {
+   "path": "Media/Unlearning_the_Ladder.pptx",
+   "modifiedTime": "2026-12-12T01:34:55.562Z",
+   "size": 18374547,
+   "note": "not copied: over the Drive connector 10 MB download limit"
   },
   "1dsALYz0TtGbn0MlAzXjBqpLqkW_B6N6d": {
    "path": "index.md",
