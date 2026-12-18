@@ -29,7 +29,19 @@ SKIP_FILES = {"lessons-from-qscm.md"}
 SKIP_DIRS = {".obsidian", ".git", ".trash"}
 SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md",
               "Hierarchy/Unlearning hierarchy among ourselves.pdf",
-              "AI generated/NewCO/what-changed-and-why.md"}
+              "AI generated/NewCO/what-changed-and-why.md",
+              # NewCO drafts and records: held back until Jeff reviews them.
+              "AI generated/NewCO", "My writing",
+              "Clippings/burn-it-down-mayorga.md",
+              "Clippings/bym-quaker-peace-testimony.md",
+              "Clippings/ccw-guide-for-military-cos.md",
+              "Clippings/dmma-points-of-unity-zine.md",
+              "Clippings/dmma-points-of-unity.md",
+              "Clippings/dmma-zine-volume-1.md",
+              "Clippings/iowa-yearly-meeting-brief-history.md",
+              "Clippings/mutual-aid-study-guide-radical-in-progress.md",
+              "Clippings/spade-mutual-aid-teaching-guide.md",
+              "Clippings/survival-gardens-toolkit.md"}
 SKIP_LINK = re.compile(r"\]\((?:\.\./)*(?:Notes|Meetings)/")
 MAX_BYTES = 20 * 1024 * 1024
 TEXT_EXT = {".md", ".html", ".txt", ".py", ".json", ".yml", ".yaml"}
