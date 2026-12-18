@@ -28,7 +28,8 @@ STRIP = [re.compile(r"A draft for the planning committee to rewrite or set aside
 SKIP_FILES = {"lessons-from-qscm.md"}
 SKIP_DIRS = {".obsidian", ".git", ".trash"}
 SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md",
-              "Hierarchy/Unlearning hierarchy among ourselves.pdf"}
+              "Hierarchy/Unlearning hierarchy among ourselves.pdf",
+              "AI generated/NewCO/what-changed-and-why.md"}
 SKIP_LINK = re.compile(r"\]\((?:\.\./)*(?:Notes|Meetings)/")
 MAX_BYTES = 20 * 1024 * 1024
 TEXT_EXT = {".md", ".html", ".txt", ".py", ".json", ".yml", ".yaml"}
