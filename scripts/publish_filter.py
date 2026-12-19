@@ -32,6 +32,8 @@ SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md",
               "AI generated/NewCO/what-changed-and-why.md",
               # NewCO drafts and records: held back until Jeff reviews them.
               "AI generated/NewCO", "My writing",
+              # Second draft of the proposal: held back until Jeff reviews it.
+              "AI generated/Proposal/unlearning-hierarchy-among-ourselves-v2.md",
               "Clippings/burn-it-down-mayorga.md",
               "Clippings/bym-quaker-peace-testimony.md",
               "Clippings/ccw-guide-for-military-cos.md",
