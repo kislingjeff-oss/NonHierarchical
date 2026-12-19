@@ -16,6 +16,13 @@ Rules (Jeff, 2026-12-12):
     link to them, and lines in COMMITTEE. Remove the phrases in STRIP.
   * Do not publish the old proposal PDF (it cannot be filtered) or links to
     Jeff's private Claude Docs (claude.ai/artifact).
+  * Hold back the NewCO drafts and records and the second draft of the
+    proposal until Jeff reviews them (2026-12-18, 2026-12-19). Records tagged
+    `newco-source` are held back in any folder, because records move out of
+    Clippings/ into topic folders. Full-text web clips (tag `clippings`) are
+    held back too: the site links to other people's works, it does not copy them. Folders left with only an index.md are
+    dropped. In every index.md, drop lines that link to a file or folder that
+    was not published, and lines in HELD.
 """
 import os
 import re
@@ -27,7 +34,7 @@ COMMITTEE = re.compile(r"share the questions with the planning committee", re.I)
 STRIP = [re.compile(r"A draft for the planning committee to rewrite or set aside\.\s*", re.I)]
 SKIP_FILES = {"lessons-from-qscm.md"}
 SKIP_DIRS = {".obsidian", ".git", ".trash"}
-SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md",
+SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md", "Merge GitHub.md",
               "Hierarchy/Unlearning hierarchy among ourselves.pdf",
               "AI generated/NewCO/what-changed-and-why.md",
               # NewCO drafts and records: held back until Jeff reviews them.
@@ -44,6 +51,11 @@ SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md",
               "Clippings/mutual-aid-study-guide-radical-in-progress.md",
               "Clippings/spade-mutual-aid-teaching-guide.md",
               "Clippings/survival-gardens-toolkit.md"}
+HELD = re.compile(r"NewCO|My writing|My%20writing|-v2\b", re.I)
+# newco-source records, and full-text web clips (tag "clippings", from the
+# Obsidian web clipper): only links to other people's works are published.
+HELD_TAG = re.compile(r"^tags:.*\bnewco-source\b|^\s*-\s*\"?clippings\"?\s*$", re.M)
+MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 SKIP_LINK = re.compile(r"\]\((?:\.\./)*(?:Notes|Meetings)/")
 MAX_BYTES = 20 * 1024 * 1024
 TEXT_EXT = {".md", ".html", ".txt", ".py", ".json", ".yml", ".yaml"}
@@ -125,6 +137,9 @@ def main(src, dest):
             if ext in TEXT_EXT:
                 with open(path, encoding="utf-8", errors="replace") as f:
                     text = f.read()
+                if ext == ".md" and HELD_TAG.search(text.split("\n---", 1)[0]):
+                    skipped += 1
+                    continue
                 if ext == ".md":
                     text = clean_markdown(text)
                 elif PRIVATE.search(text):
@@ -134,7 +149,43 @@ def main(src, dest):
             else:
                 shutil.copyfile(path, target)
             kept += 1
-    print(f"publish_filter: kept {kept} files, skipped {skipped}")
+    dropped = drop_empty_dirs(dest)
+    clean_indexes(dest)
+    print(f"publish_filter: kept {kept} files, skipped {skipped}, dropped {dropped} empty folders")
+
+
+def drop_empty_dirs(dest):
+    """Remove folders (below the root) that hold nothing but an index.md."""
+    dropped = 0
+    for root, dirs, files in os.walk(dest, topdown=False):
+        if os.path.abspath(root) == os.path.abspath(dest):
+            continue
+        if not os.listdir(root) or (os.listdir(root) == ["index.md"]):
+            shutil.rmtree(root)
+            dropped += 1
+    return dropped
+
+
+def link_ok(index_dir, href):
+    from urllib.parse import unquote
+    if re.match(r"^[a-z]+:|^#", href, re.I):
+        return True
+    target = os.path.normpath(os.path.join(index_dir, unquote(href.split("#")[0])))
+    return os.path.exists(target)
+
+
+def clean_indexes(dest):
+    """In each index.md, drop lines in HELD and lines that link to held material."""
+    for root, _, files in os.walk(dest):
+        if "index.md" not in files:
+            continue
+        path = os.path.join(root, "index.md")
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines(keepends=True)
+        out = [l for l in lines
+               if not HELD.search(l) and all(link_ok(root, h) for h in MD_LINK.findall(l))]
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write("".join(out))
 
 
 if __name__ == "__main__":
