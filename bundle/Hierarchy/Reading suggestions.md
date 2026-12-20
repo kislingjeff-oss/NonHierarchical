@@ -1,3 +1,13 @@
+---
+type: Note
+title: "Reading suggestions"
+description: "A reading path on mutual aid: governance, conflict, care webs and neighborhood pods."
+tags: [hierarchy, mutual-aid, reading-list]
+status: draft
+date: 2026-12-11
+generated: { by: process:llm-unknown/1, at: 2026-12-11T00:00:00Z }
+---
+
 A hands-on mutual aid reading path focuses on governance structures, conflict transformation, disability justice care webs, and neighborhood pod organizing rather than purely academic theory.
 
 ### Core Organizing Manuals

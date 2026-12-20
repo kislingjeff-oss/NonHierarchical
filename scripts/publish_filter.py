@@ -53,7 +53,13 @@ SKIP_PATHS = {"Correspondence", "AI generated/Notes", "AI generated/Meetings", "
               "Clippings/iowa-yearly-meeting-brief-history.md",
               "Clippings/mutual-aid-study-guide-radical-in-progress.md",
               "Clippings/spade-mutual-aid-teaching-guide.md",
-              "Clippings/survival-gardens-toolkit.md"}
+              "Clippings/survival-gardens-toolkit.md",
+              # Full texts of other people's works (2026-12-20): the site links
+              # to them, it does not copy them. These files carry no clippings tag.
+              "Hierarchy/full-text",
+              # Research map (2026-12-20): its .md is tagged held-for-review and
+              # its pictures describe the private Correspondence records.
+              "AI generated/Research"}
 HELD = re.compile(r"NewCO|My writing|My%20writing|-v2\b", re.I)
 # newco-source records, and full-text web clips (tag "clippings", from the
 # Obsidian web clipper): only links to other people's works are published.

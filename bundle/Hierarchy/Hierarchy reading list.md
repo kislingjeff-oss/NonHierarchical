@@ -1,3 +1,13 @@
+---
+type: Document
+title: "Hierarchy reading list"
+description: "Sixty posts on hierarchy and mutual aid, exported from Journal Research Desk on 2026-12-11."
+tags: [hierarchy, mutual-aid, reading-list]
+status: stable
+date: 2026-12-11
+generated: { by: process:journal-research-desk/1, at: 2026-12-11T00:00:00Z }
+---
+
 
 
 _Exported 2026-12-11 from Journal Research Desk. 60 articles._

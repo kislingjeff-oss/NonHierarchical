@@ -1,4 +1,9 @@
 ---
+type: Note
+title: "Zines and guides like the AORTA decision-making zine"
+status: draft
+date: 2026-12-19
+generated: { by: process:llm-claude-opus-5-5/1, at: 2026-12-19T00:00:00Z }
 name: Zines and guides like the AORTA decision-making zine
 description: Free short resources on non-hierarchical organizing, found 2026-12-19
 ---

@@ -7,7 +7,7 @@
 * [Concepts/](Concepts/index.md) - 5 concepts
 * [Covenant/](Covenant/index.md) - 1 concept
 * [Practices/](Practices/index.md) - 8 concepts
-* [Proposal/](Proposal/index.md) - 1 concept
+* [Proposal/](Proposal/index.md) - 2 concepts
 
 ## Concepts & Documents
 

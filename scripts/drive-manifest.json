@@ -1,7 +1,7 @@
 {
  "_about": "Map of Google Drive file ids in OKF-non-hierarchical to paths in bundle/. The daily sync task updates it. Files over 20 MB and files named in scripts/publish_filter.py SKIP_FILES are listed but not published.",
  "drive_root_folder_id": "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj",
- "last_sync": "2026-12-19T10:46:11Z",
+ "last_sync": "2026-12-20T10:48:14Z",
  "folders": {
   "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj": "",
   "1JJTlp0mPSHjs33ifgOA3ZE9Ejdwa5NNi": "AI generated",
@@ -19,42 +19,221 @@
   "1MZNyX4H5c2jCiRRPvgCOmQgsT0_EPAVQ": "AI generated/NewCO",
   "1L6odzwwcAepYiPJkpuPBv0o_gLML-Yqd": "AI generated/NewCO/Earlier AI research",
   "1mDGmG5JruUamDMhzXTyW8NpPAEwd-Col": "My writing",
-  "1G437lAFZ0GPd9T6GEzd9I6nJZLtQ4Y1V": "My writing/NewCO"
+  "1G437lAFZ0GPd9T6GEzd9I6nJZLtQ4Y1V": "My writing/NewCO",
+  "1CfOQB_39cOp3JQSWHj7otvb9ci3CizdE": "Quakers",
+  "1M08r7xM8WlG3p3IC5pkEvBnVznxBPJMo": "Conscientious objection",
+  "1neDtQHUf9__N8trO6j63sY77DvWi4AQe": "Decolonization",
+  "1R0gv-VJFlp83cqbch0X2Qj34fgwey8P7": "Community organizing",
+  "1OtBi9RT8nnoaVfRnXaxOpT3nPtFH2JN5": "Mutual Aid",
+  "1cJA7meeWQ8KXGcVwrtz-8bN378krXlnh": "Hierarchy/full-text",
+  "1lI7nGH8Fpw_VSWBVaVrQzqXc0KnckNcq": "Mutual Learning",
+  "1eV1VCeaTlMHc3glpt2gviOdHOJcFW4Hl": "AI generated/Research",
+  "12P9A-em_-NoOzkKtDuoakxECAtQaIKGC": "Correspondence"
  },
  "skip_folders": {
   "1GRjgW3vnSEJHX7FW6qk4SIgnxb_613_n": ".obsidian"
  },
  "files": {
+  "1_RquuIm3wWHONOitVPNsZJiMxPk0IWof": {
+   "path": "Hierarchy/full-text/index.md",
+   "modifiedTime": "2026-12-19T21:37:50.746Z",
+   "size": 1306
+  },
+  "10upBoAc0JEzzD4ewG41S5rXNJWXXJuSF": {
+   "path": "Hierarchy/Hierarchy reading list.md",
+   "modifiedTime": "2026-12-19T17:49:57.920Z",
+   "size": 37689
+  },
+  "19ZJxWjCmgluiEJIe0ZUz1LHvMg8_MdPZ": {
+   "path": "Hierarchy/okun-white-supremacy-culture.md",
+   "modifiedTime": "2026-12-19T17:49:59.339Z",
+   "size": 1270
+  },
+  "1zh6EhrPxT0zlt8Pe_mZ7sOWSfhVh0nOi": {
+   "path": "Merge GitHub.md",
+   "modifiedTime": "2026-12-19T17:49:53.367Z",
+   "size": 625
+  },
   "1U-o5yc-Upo2QFRmsUlEAQzznWdapt4ai": {
    "path": "Hierarchy/zines-like-aorta.md",
-   "modifiedTime": "2026-12-19T00:53:42.796Z",
-   "size": 4160
+   "modifiedTime": "2026-12-19T17:49:59.659Z",
+   "size": 4339
   },
-  "1f8-pqz8XEphMACL3cw2lza2qijc0F_8C": {
-   "path": "log.md",
-   "modifiedTime": "2026-12-18T16:01:22.861Z",
-   "size": 10242
+  "10j4mJNclqRUq87EV_nn82AA7-kWO1aUC": {
+   "path": "Quakers/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.905Z",
+   "size": 1473
+  },
+  "1_pNGjB5hfTCGj3tQ3zXrW-AK-SqEeJye": {
+   "path": "Mutual Aid/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.698Z",
+   "size": 1861
+  },
+  "1emItEgR_ZTBdtwtDCjqyki9SN9KlsjeS": {
+   "path": "Correspondence/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.255Z",
+   "size": 7480
+  },
+  "1ehJQTBZtbWG50IDmBIOTazCXH5_7yO4l": {
+   "path": "Decolonization/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.283Z",
+   "size": 1566
+  },
+  "1rLxmQeid6MyEZ9m_hYXaaCNPgsvQyEui": {
+   "path": "Community organizing/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.198Z",
+   "size": 2835
+  },
+  "1-ceuUCSZNu_gATU4HH6pH36MvA55A9UX": {
+   "path": "Hierarchy/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.555Z",
+   "size": 3280
+  },
+  "1Bsh2aHDmSzlgbHjgKPoBwuui2hDkBLsN": {
+   "path": "AI generated/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.059Z",
+   "size": 543
   },
   "1dsALYz0TtGbn0MlAzXjBqpLqkW_B6N6d": {
    "path": "index.md",
-   "modifiedTime": "2026-12-11T21:27:58.054Z",
-   "size": 1824
+   "modifiedTime": "2026-12-20T05:14:20.922Z",
+   "size": 3209
   },
-  "1iR3KYC5ooRYs6ZCl1e6tFRofgypsVgxF": {
-   "path": "AI generated/NewCO/Earlier AI research/radical-faithfulness-bear-creek-analysis.md",
-   "modifiedTime": "2026-12-18T16:01:13.110Z",
-   "size": 1882
+  "1RyhSTvZ0b4QNn6SvW9tDzdk7QlQdi29p": {
+   "path": "AI generated/Research/index.md",
+   "modifiedTime": "2026-12-20T05:14:20.154Z",
+   "size": 503
+  },
+  "12ALVu7cH-Lw5src3gZGaMb4YVdxcYdwg": {
+   "path": "Mutual Learning/Why Does Today’s World Need Mutual Learning Among Civilizations.md",
+   "modifiedTime": "2026-12-19T17:50:01.680Z",
+   "size": 7418
+  },
+  "1oSD-p7IHoiTot_lITRwNhtC232RWPLQ5": {
+   "path": "Mutual Learning/Mutual Learning among Civilizations.md",
+   "modifiedTime": "2026-12-19T17:50:01.400Z",
+   "size": 4400
+  },
+  "18FGfs2r8DCNDqu3qySQFGlqGI6F2Cv8O": {
+   "path": "Hierarchy/Reading suggestions.md",
+   "modifiedTime": "2026-12-19T17:49:58.203Z",
+   "size": 3668
+  },
+  "1XpItTac_onGsX437hJsX8ypLYw2GCXFh": {
+   "path": "Quakers/quaker-indian-boarding-schools-guide.md",
+   "modifiedTime": "2026-12-19T17:50:03.187Z",
+   "size": 1060
+  },
+  "1WXAVsvglxIRUhHxhXWYd1xmqBJR3Yidk": {
+   "path": "Quakers/neym-qibs-research-findings.md",
+   "modifiedTime": "2026-12-19T17:50:02.895Z",
+   "size": 938
+  },
+  "10JmDh9Rd2PcJ6GdJ9fwPsDt7llE57k5I": {
+   "path": "Quakers/iowa-yearly-meeting-brief-history.md",
+   "modifiedTime": "2026-12-19T17:50:02.586Z",
+   "size": 1121
+  },
+  "1fk4JHP6xYZU2CZ-OYm-cZXnsXY7wOEwB": {
+   "path": "Mutual Learning/index.md",
+   "modifiedTime": "2026-12-19T17:50:02.003Z",
+   "size": 1129
+  },
+  "1bsHhRMiQ4hoUECVxeSoLo8D34eIWN3G3": {
+   "path": "Mutual Aid/spade-mutual-aid-teaching-guide.md",
+   "modifiedTime": "2026-12-19T17:50:00.836Z",
+   "size": 922
+  },
+  "1pkPDGLdwtRuTKBK9NrOHvcrvVX2ATsrY": {
+   "path": "Mutual Aid/survival-gardens-toolkit.md",
+   "modifiedTime": "2026-12-19T17:50:01.110Z",
+   "size": 964
+  },
+  "1fLhkPyY_qu2kS8cD7wE6M7kEKw21YCMi": {
+   "path": "Community organizing/Inside Story – The Lucas Aerospace Combine Shop Stewards' Committee.md",
+   "modifiedTime": "2026-12-19T17:49:55.476Z",
+   "size": 4431
+  },
+  "1xVfveQZVk2NHm2MJ_BJiAjheEjjkj4Dz": {
+   "path": "AI generated/Proposal/index.md",
+   "modifiedTime": "2026-12-19T17:49:54.886Z",
+   "size": 749
+  },
+  "13qWDHmAxZIJpnGnhmX38xedW7iWUMiR4": {
+   "path": "Clippings/index.md",
+   "modifiedTime": "2026-12-19T17:49:55.176Z",
+   "size": 312
+  },
+  "1e4EjhYOFd2NiASFbKkGt8zq0PMy_N907": {
+   "path": "AI generated/NewCO/index.md",
+   "modifiedTime": "2026-12-19T17:49:54.593Z",
+   "size": 1280
+  },
+  "1OSbpQnuENbT2H-vRXFZPuBqOGX-glGaD": {
+   "path": "Mutual Aid/mutual-aid-study-guide-radical-in-progress.md",
+   "modifiedTime": "2026-12-19T17:50:00.512Z",
+   "size": 942
+  },
+  "1noeeBHctCIcYAv6W3jvyjhZ8AW48mql4": {
+   "path": "Media/index.md",
+   "modifiedTime": "2026-12-19T17:49:59.939Z",
+   "size": 582
+  },
+  "1f8-pqz8XEphMACL3cw2lza2qijc0F_8C": {
+   "path": "log.md",
+   "modifiedTime": "2026-12-19T17:49:53.973Z",
+   "size": 11754
+  },
+  "12NZ0YqDBD3wls-_C1D4CWxmcygP9czLI": {
+   "path": "Hierarchy/okun-intercept-interview-2023.md",
+   "modifiedTime": "2026-12-19T17:49:59.069Z",
+   "size": 957
+  },
+  "1iWnH6cxrUR38Pz4Pq_9UpkmMMxkDqg6D": {
+   "path": "Hierarchy/freeman-tyranny-of-structurelessness.md",
+   "modifiedTime": "2026-12-19T17:49:58.478Z",
+   "size": 1009
+  },
+  "1jRCo9unN0hqEuTahtZx2RX3TfzBlM6aY": {
+   "path": "Decolonization/indigenous-action-accomplices-not-allies.md",
+   "modifiedTime": "2026-12-19T17:49:57.638Z",
+   "size": 1118
+  },
+  "1OSZjXC-OOpn1-e46WR_47s8KdUPhl4zd": {
+   "path": "Decolonization/burn-it-down-mayorga.md",
+   "modifiedTime": "2026-12-19T17:49:57.009Z",
+   "size": 1378
+  },
+  "11xf7DklkXPznqQjYODSPyJWkpyewr2Cz": {
+   "path": "Conscientious objection/index.md",
+   "modifiedTime": "2026-12-19T17:49:56.647Z",
+   "size": 600
+  },
+  "1UEJZTiof1Mj-XqKADvCNTom7kqzKQaRg": {
+   "path": "Conscientious objection/ccw-guide-for-military-cos.md",
+   "modifiedTime": "2026-12-19T17:49:56.376Z",
+   "size": 1064
+  },
+  "1pL1rEtcAXsMBFuQ0lPx4cEZPLQ66MWY1": {
+   "path": "Conscientious objection/bym-quaker-peace-testimony.md",
+   "modifiedTime": "2026-12-19T17:49:56.043Z",
+   "size": 966
+  },
+  "1qnlJ9ST4LbPTKt4FldX94akIHLKRisdf": {
+   "path": "references/validators/okf-reindex.py",
+   "modifiedTime": "2026-12-11T21:28:00.620Z",
+   "size": 17694
+  },
+  "1XCN5uvAB27ZKtiA_RWYrOfugKbzTS_Bs": {
+   "path": "AI generated/Proposal/unlearning-hierarchy-among-ourselves-v2.md",
+   "modifiedTime": "2026-12-19T13:00:09.552Z",
+   "size": 14233
   },
   "10epiA_B990vA0JGNoDCeJsG2FQJ27-0l": {
    "path": "Hierarchy/aorta-democratic-decision-making-zine-print.pdf",
    "modifiedTime": "2026-12-18T23:56:35.697Z",
    "size": 29191204,
    "note": "not copied: over the Drive connector 10 MB download limit"
-  },
-  "13qWDHmAxZIJpnGnhmX38xedW7iWUMiR4": {
-   "path": "Clippings/index.md",
-   "modifiedTime": "2026-12-11T21:57:37.047Z",
-   "size": 2001
   },
   "1F9fMiNcF0zvmU6rL1gZYGfETULOdJ-By": {
    "path": "My writing/NewCO/the-newco-one-page.md",
@@ -70,11 +249,6 @@
    "path": "My writing/index.md",
    "modifiedTime": "2026-12-18T16:01:22.180Z",
    "size": 214
-  },
-  "1Bsh2aHDmSzlgbHjgKPoBwuui2hDkBLsN": {
-   "path": "AI generated/index.md",
-   "modifiedTime": "2026-12-11T22:21:08.856Z",
-   "size": 444
   },
   "1rUTCwFgxi1dyrfwrEoogWFNuaYHAP3Rk": {
    "path": "AI generated/NewCO/what-changed-and-why.md",
@@ -116,65 +290,30 @@
    "modifiedTime": "2026-12-18T16:01:19.850Z",
    "size": 1295
   },
-  "1eCvYlaVOFAXJN7urOCJzeENIEkIDytUl": {
-   "path": "Clippings/survival-gardens-toolkit.md",
-   "modifiedTime": "2026-12-18T16:01:19.512Z",
-   "size": 964
-  },
-  "1e4EjhYOFd2NiASFbKkGt8zq0PMy_N907": {
-   "path": "AI generated/NewCO/index.md",
-   "modifiedTime": "2026-12-18T16:01:14.404Z",
-   "size": 1147
-  },
-  "1L-SXOQJNSIOX-dXl2r3KejXJSMB054wI": {
-   "path": "Clippings/mutual-aid-study-guide-radical-in-progress.md",
-   "modifiedTime": "2026-12-18T16:01:18.799Z",
-   "size": 942
-  },
-  "1xS6lFfCVv4gzm3NJ8t_7VpAaZBeLcAAZ": {
-   "path": "Clippings/spade-mutual-aid-teaching-guide.md",
-   "modifiedTime": "2026-12-18T16:01:19.162Z",
-   "size": 922
-  },
-  "1yFC9RaZ4DFXreNZqfLkxL-5x_UeCK0-7": {
-   "path": "Clippings/iowa-yearly-meeting-brief-history.md",
-   "modifiedTime": "2026-12-18T16:01:18.413Z",
-   "size": 1121
-  },
   "1spY_cXXZmAgxD2k-q6xMGKLPuPP0yezZ": {
-   "path": "Clippings/dmma-points-of-unity.md",
+   "path": "Mutual Aid/dmma-points-of-unity.md",
    "modifiedTime": "2026-12-18T16:01:17.421Z",
    "size": 1008
   },
   "1B-4sbhPq2dcyyd7TixNmrotxzakLAYyY": {
-   "path": "Clippings/dmma-zine-volume-1.md",
+   "path": "Mutual Aid/dmma-zine-volume-1.md",
    "modifiedTime": "2026-12-18T16:01:17.730Z",
    "size": 1106
   },
   "1fXu20pqq5iBQTE_z1QmprVBWtPmKpV7j": {
-   "path": "Clippings/dmma-points-of-unity-zine.md",
+   "path": "Mutual Aid/dmma-points-of-unity-zine.md",
    "modifiedTime": "2026-12-18T16:01:17.061Z",
    "size": 927
-  },
-  "1y-w40pLgv2udeQtsfNuyuiyvIlpEBld1": {
-   "path": "Clippings/bym-quaker-peace-testimony.md",
-   "modifiedTime": "2026-12-18T16:01:16.365Z",
-   "size": 966
-  },
-  "1vN2KiSwsWdUF_ofs-Du0hW0UidlEecaN": {
-   "path": "Clippings/ccw-guide-for-military-cos.md",
-   "modifiedTime": "2026-12-18T16:01:16.744Z",
-   "size": 1064
-  },
-  "1aszHtXaPQggeqe7cgpimrkLafrW0Wbma": {
-   "path": "Clippings/burn-it-down-mayorga.md",
-   "modifiedTime": "2026-12-18T16:01:16.044Z",
-   "size": 1378
   },
   "1qe8fw4bPyz0DhufxiTpGsNcW66KxytQ9": {
    "path": "AI generated/NewCO/Earlier AI research/solidarity-not-charity-web.md",
    "modifiedTime": "2026-12-18T16:01:13.728Z",
    "size": 1237
+  },
+  "1iR3KYC5ooRYs6ZCl1e6tFRofgypsVgxF": {
+   "path": "AI generated/NewCO/Earlier AI research/radical-faithfulness-bear-creek-analysis.md",
+   "modifiedTime": "2026-12-18T16:01:13.110Z",
+   "size": 1882
   },
   "150VsPb70af-gmqKxkwwLQes2mOaBKJwx": {
    "path": "AI generated/NewCO/Earlier AI research/roots-of-justice-web.md",
@@ -302,20 +441,10 @@
    "modifiedTime": "2026-12-12T00:22:36.909Z",
    "size": 55298
   },
-  "10upBoAc0JEzzD4ewG41S5rXNJWXXJuSF": {
-   "path": "Hierarchy/Hierarchy reading list.md",
-   "modifiedTime": "2026-12-12T00:07:22.931Z",
-   "size": 37373
-  },
   "1WYgDmQBkX8R727yCxgw97oQNd4Y2xy-w": {
    "path": "Hierarchy/leadings-reading-list.html",
    "modifiedTime": "2026-12-11T14:17:33.768Z",
    "size": 64487
-  },
-  "18FGfs2r8DCNDqu3qySQFGlqGI6F2Cv8O": {
-   "path": "Hierarchy/Reading suggestions.md",
-   "modifiedTime": "2026-12-11T23:21:47.147Z",
-   "size": 3377
   },
   "1hOgbUXq0fZ5tv1tygmDlWBhezwWxdFKp": {
    "path": "AI generated/Notes/index.md",
@@ -336,11 +465,6 @@
    "path": "AI generated/Practices/whose-decision-is-this.md",
    "modifiedTime": "2026-12-11T22:12:42.646Z",
    "size": 811
-  },
-  "1xVfveQZVk2NHm2MJ_BJiAjheEjjkj4Dz": {
-   "path": "AI generated/Proposal/index.md",
-   "modifiedTime": "2026-12-11T22:12:42.941Z",
-   "size": 485
   },
   "1jhUQJz-JLw1J0-02oaquraAFRJQWkC8c": {
    "path": "AI generated/Practices/two-watchers.md",
@@ -408,7 +532,7 @@
    "size": 416
   },
   "1dtJ8LtajfNBPaRNkXlK5JnM8QJ1Dj-TS": {
-   "path": "Clippings/drn-commitments.md",
+   "path": "Mutual Aid/drn-commitments.md",
    "modifiedTime": "2026-12-11T21:57:36.749Z",
    "size": 1497
   },
@@ -432,11 +556,6 @@
    "modifiedTime": "2026-12-11T21:28:00.183Z",
    "size": 1165
   },
-  "1qnlJ9ST4LbPTKt4FldX94akIHLKRisdf": {
-   "path": "references/validators/okf-reindex.py",
-   "modifiedTime": "2026-12-11T21:28:00.620Z",
-   "size": 17694
-  },
   "1IFmUujYobkTvVboenOosituXdhICADvW": {
    "path": "references/validators/index.md",
    "modifiedTime": "2026-12-11T21:28:00.620Z",
@@ -447,35 +566,315 @@
    "modifiedTime": "2026-12-11T21:28:00.422Z",
    "size": 251
   },
-  "1twaSLobgVWbsvLygsJ8trE2cKG8wpoR2": {
-   "path": "Clippings/quaker-indian-boarding-schools-guide.md",
-   "modifiedTime": "2026-12-11T21:27:59.569Z",
-   "size": 1060
+  "1JuEcjczq7G35iuPAJSXG_-cVctoqSCm4": {
+   "path": "Correspondence/who-repaired-the-tools-upp.md",
+   "modifiedTime": "2026-12-20T05:09:58.891Z",
+   "size": 1111
   },
-  "15sqXQCg9Zmj8vqSDpLrf7DiKusoIarJE": {
-   "path": "Clippings/freeman-tyranny-of-structurelessness.md",
-   "modifiedTime": "2026-12-11T21:27:59.070Z",
-   "size": 1009
+  "12ujTYvG0IjxRZq1F6gSf6DUuVocUL5a3": {
+   "path": "Correspondence/vertical-power.md",
+   "modifiedTime": "2026-12-20T05:09:57.739Z",
+   "size": 1200
   },
-  "1fKJibDdMSFtvAZNVu8NUJBX3JPwceBeO": {
-   "path": "Clippings/neym-qibs-research-findings.md",
-   "modifiedTime": "2026-12-11T21:27:59.320Z",
-   "size": 938
+  "1ZC1HJVZ9QdkjvbNKRWH4BREa-GZ1toNF": {
+   "path": "Correspondence/transformative-mutual-aid-practices.md",
+   "modifiedTime": "2026-12-20T05:09:56.607Z",
+   "size": 1070
   },
-  "15ZRtKY1kbbLuCvZp7CUoyn7WLDYRUOy5": {
-   "path": "Clippings/indigenous-action-accomplices-not-allies.md",
-   "modifiedTime": "2026-12-11T21:27:59.211Z",
-   "size": 1118
+  "1zq3-R0bBnSdpW8IzF5yRWMfuzxXVHfGc": {
+   "path": "Correspondence/spirit-and-justice-work.md",
+   "modifiedTime": "2026-12-20T05:09:55.329Z",
+   "size": 1200
   },
-  "1rEyalP0VRSza61DT4q3rnrFO7RD9QNx6": {
-   "path": "Clippings/okun-intercept-interview-2023.md",
-   "modifiedTime": "2026-12-11T21:27:59.320Z",
-   "size": 957
+  "1g6A2FQbumM_tcfw3ZkSvHeeedFvKaIj6": {
+   "path": "Correspondence/re-how-drn-organizes-itself-lyons.md",
+   "modifiedTime": "2026-12-20T05:09:54.117Z",
+   "size": 1190
   },
-  "1BK1TKknHmIxzlAetXaqsCBAhrVnSBM3P": {
-   "path": "Clippings/okun-white-supremacy-culture.md",
-   "modifiedTime": "2026-12-11T21:27:59.436Z",
-   "size": 1270
+  "1fkyGw31I6RB8hSYEPAUUDv7YUADJlpdb": {
+   "path": "Correspondence/re-how-drn-organizes-itself-loucks.md",
+   "modifiedTime": "2026-12-20T05:09:52.932Z",
+   "size": 1130
+  },
+  "1gDv1-4Idx7vhtgkKYiCS0TxHxUpEey-0": {
+   "path": "Correspondence/re-draft-not-sent-conklin.md",
+   "modifiedTime": "2026-12-20T05:09:51.760Z",
+   "size": 1085
+  },
+  "1q5f3nWcTcznSq7qtE1x21Rr9KbMJRW15": {
+   "path": "Correspondence/re-connecting-1-1-jeff.md",
+   "modifiedTime": "2026-12-20T05:09:50.645Z",
+   "size": 1202
+  },
+  "1lGiI8Q8GG4HUkzMHn2BEZfmrcC0msJ4C": {
+   "path": "Correspondence/quaker-practice-and-mutual-aid-2.md",
+   "modifiedTime": "2026-12-20T05:09:49.473Z",
+   "size": 1115
+  },
+  "1rBkdWVfVx6BbVCEcHHaTwW7-0QjO8aK0": {
+   "path": "Correspondence/quaker-maturity.md",
+   "modifiedTime": "2026-12-20T05:09:48.326Z",
+   "size": 911
+  },
+  "1e82L6ZxbuR6yl2yxYmedmUhwhKz6bNUi": {
+   "path": "Correspondence/q4a-lets-have-a-meeting.md",
+   "modifiedTime": "2026-12-20T05:09:47.110Z",
+   "size": 1004
+  },
+  "1aSSceuFSGbQPj9OOV3o2SalqzQiCFUNd": {
+   "path": "Correspondence/q4a-facilitators-team-walsh.md",
+   "modifiedTime": "2026-12-20T05:09:45.897Z",
+   "size": 1140
+  },
+  "1PrOsQnAjP2uvkSjVq2rLTumeM2WYj6c7": {
+   "path": "Correspondence/plan-to-implement-decolonization-palmer.md",
+   "modifiedTime": "2026-12-20T05:09:44.635Z",
+   "size": 1051
+  },
+  "1QCq5sM3bUtSQSgraX3dXkKnnaORTxQCH": {
+   "path": "Correspondence/paradox-of-mutual-aid.md",
+   "modifiedTime": "2026-12-20T05:09:43.446Z",
+   "size": 1250
+  },
+  "1GUzUuYIsJb3T4wQM57gy1fJi-ne38A2U": {
+   "path": "Correspondence/nothing-like-how-most-of-us-live.md",
+   "modifiedTime": "2026-12-20T05:09:42.220Z",
+   "size": 1271
+  },
+  "1gMqgWp5_iAS4bqtrigYUtD587LGRvjWA": {
+   "path": "Correspondence/next-drn-planning-2024-08.md",
+   "modifiedTime": "2026-12-20T05:09:09.008Z",
+   "size": 931
+  },
+  "1ufoulXefj_vUOurkGl3bwIQ-Cqxf8lCs": {
+   "path": "Correspondence/mutual-aid-primer.md",
+   "modifiedTime": "2026-12-20T05:09:07.684Z",
+   "size": 1083
+  },
+  "1wLCR0HdgGc4hkNKwfIsF7q52WeLf56Vd": {
+   "path": "Correspondence/may-query-harmony-within-the-meeting.md",
+   "modifiedTime": "2026-12-20T05:09:06.449Z",
+   "size": 1143
+  },
+  "1bIDCiN1AN_jGvifDF2iyqViP2AUZGNXz": {
+   "path": "Correspondence/how-drn-organizes-itself.md",
+   "modifiedTime": "2026-12-20T05:09:05.130Z",
+   "size": 1166
+  },
+  "1vyVfVpZuAXikux9x8A6N8eg4R8hzvQ76": {
+   "path": "Correspondence/forced-to-change-our-ways.md",
+   "modifiedTime": "2026-12-20T05:09:03.854Z",
+   "size": 1192
+  },
+  "1nDsFnH09Rfqc2dQwuZC8zPnnkKkEfqkV": {
+   "path": "Correspondence/empires-inside-hands-upp.md",
+   "modifiedTime": "2026-12-20T05:09:02.597Z",
+   "size": 1248
+  },
+  "1KZ0xuMynAkVHpqKwrd7-hL1QGpy2MDmL": {
+   "path": "Correspondence/drn-planning-2025-11-loucks.md",
+   "modifiedTime": "2026-12-20T05:09:01.454Z",
+   "size": 1052
+  },
+  "1D1OvOhm1GltRgBRKEkflY5ydB8XPbLS9": {
+   "path": "Correspondence/drn-planning-2025-06-lukasiewicz.md",
+   "modifiedTime": "2026-12-20T05:09:00.122Z",
+   "size": 1100
+  },
+  "1RehWRYh_JleXT3k9cW7TrFrb5tNUMZVJ": {
+   "path": "Correspondence/drn-planning-2025-03.md",
+   "modifiedTime": "2026-12-20T05:08:58.791Z",
+   "size": 1116
+  },
+  "1tmtiyPhWeQAjy9-Pu7JrATVOIHXJBirJ": {
+   "path": "Correspondence/drn-june-2025-and-organizing-101.md",
+   "modifiedTime": "2026-12-20T05:08:57.547Z",
+   "size": 1096
+  },
+  "1JNEWmlnQC8kEWLSaJ60BqVrN0VgAjNUQ": {
+   "path": "Correspondence/drn-follow-ups-2026-02.md",
+   "modifiedTime": "2026-12-20T05:08:56.340Z",
+   "size": 925
+  },
+  "1Gfz5ahsUCcqpU2XC1nSCbocYvI9zyEfT": {
+   "path": "Correspondence/draft-not-sent.md",
+   "modifiedTime": "2026-12-20T05:08:55.024Z",
+   "size": 1109
+  },
+  "1abiYedLFz6suCuJm6EAFiydudGOjiO8k": {
+   "path": "Correspondence/connecting-1-1-loucks.md",
+   "modifiedTime": "2026-12-20T05:08:53.691Z",
+   "size": 1083
+  },
+  "11ytpyrlDsJSWHM_TgPBLGjKS8oeFEG9l": {
+   "path": "Correspondence/accountability-and-mutual-aid.md",
+   "modifiedTime": "2026-12-20T05:08:52.452Z",
+   "size": 1064
+  },
+  "1kPzPUpG1e-Py06CGfR3HrlH6_5blU3C3": {
+   "path": "Quakers/morley-beyond-consensus.md",
+   "modifiedTime": "2026-12-20T05:08:20.188Z",
+   "size": 1328
+  },
+  "1dPsJ4luQuk5y7KG04VSG00Sfm91jeZ2q": {
+   "path": "Quakers/iymc-faith-and-practice.md",
+   "modifiedTime": "2026-12-20T05:08:19.070Z",
+   "size": 1255
+  },
+  "1_8Hf5UByxOehTfnMLdd2VDVYkeIQwtUj": {
+   "path": "Mutual Aid/kropotkin-mutual-aid.md",
+   "modifiedTime": "2026-12-20T05:08:17.776Z",
+   "size": 1168
+  },
+  "1xaWLK9biSjKOpJzRkgtZ_FZmCPZIRXeM": {
+   "path": "Hierarchy/mindell-sitting-in-the-fire.md",
+   "modifiedTime": "2026-12-20T05:08:16.465Z",
+   "size": 1269
+  },
+  "1EI1L3ZoKxV0baVQhyVxVJSry1SOJ7PkU": {
+   "path": "Hierarchy/levine-tyranny-of-tyranny.md",
+   "modifiedTime": "2026-12-20T05:08:15.178Z",
+   "size": 1153
+  },
+  "1Mi1-KMoRCCTytSUAiK40qEqAni_IPZNb": {
+   "path": "Hierarchy/graeber-wengrow-dawn-of-everything.md",
+   "modifiedTime": "2026-12-20T05:08:13.841Z",
+   "size": 1223
+  },
+  "1Z7bN5-qPG4toS24QvzT1npInixroHMbm": {
+   "path": "Hierarchy/follett-power-with.md",
+   "modifiedTime": "2026-12-20T05:08:12.534Z",
+   "size": 1196
+  },
+  "10xHy2ht4HMYIw73K78wghW9uHY8-SNmj": {
+   "path": "Hierarchy/boehm-hierarchy-in-the-forest.md",
+   "modifiedTime": "2026-12-20T05:08:10.924Z",
+   "size": 1186
+  },
+  "1abfrfhRwwxNsrjT9m3fhgGKe34mIvKsX": {
+   "path": "Decolonization/tuck-yang-decolonization-not-a-metaphor.md",
+   "modifiedTime": "2026-12-20T05:08:09.706Z",
+   "size": 1371
+  },
+  "1m2eK6DcY8wcnBmu9osv0vtGo-i-42Q1K": {
+   "path": "Decolonization/simpson-as-we-have-always-done.md",
+   "modifiedTime": "2026-12-20T05:08:08.536Z",
+   "size": 1278
+  },
+  "11t2H_K8249_QKJjm-bjVnkbE_LnHprQZ": {
+   "path": "Decolonization/land-decolonizing-solidarity.md",
+   "modifiedTime": "2026-12-20T05:08:07.350Z",
+   "size": 1422
+  },
+  "1oXru1UmlZYsqA9A8AvlKqzLx67qu_0-q": {
+   "path": "Community organizing/usfwc-worker-cooperatives.md",
+   "modifiedTime": "2026-12-20T05:08:06.140Z",
+   "size": 1128
+  },
+  "141sqHlvvaEgAQMstaDLgVF_GZRyqxSIa": {
+   "path": "Community organizing/starhawk-empowerment-manual.md",
+   "modifiedTime": "2026-12-20T05:08:04.926Z",
+   "size": 1206
+  },
+  "1UmKJ0CxpBlyysX8K1UB1TbfbMIS_xoxD": {
+   "path": "Community organizing/schulman-conflict-is-not-abuse.md",
+   "modifiedTime": "2026-12-20T05:08:03.550Z",
+   "size": 1465
+  },
+  "14dtqZVKodAGfkyyuTulhJCg49Jk_RTLX": {
+   "path": "Community organizing/rau-koch-gonzalez-many-voices-one-song.md",
+   "modifiedTime": "2026-12-20T05:08:02.303Z",
+   "size": 1231
+  },
+  "1DWrR9TRS20blwb6RgBxexFp4VlE5NkSX": {
+   "path": "Community organizing/ransby-ella-baker.md",
+   "modifiedTime": "2026-12-20T05:08:01.055Z",
+   "size": 1271
+  },
+  "1siZpjQ5LQ0OI05VG0RToFWN47x2zDyGL": {
+   "path": "Community organizing/ostrom-governing-the-commons.md",
+   "modifiedTime": "2026-12-20T05:07:59.733Z",
+   "size": 1209
+  },
+  "1ep2eGQ9LbOUucyOYJfDWED-S_0u7Ebta": {
+   "path": "Community organizing/kaner-participatory-decision-making.md",
+   "modifiedTime": "2026-12-20T05:07:58.479Z",
+   "size": 1345
+  },
+  "1jA1NXKHK-wh273d1fbUwNra_fbzfL-x-": {
+   "path": "Community organizing/kaba-hassan-fumbling-towards-repair.md",
+   "modifiedTime": "2026-12-20T05:07:57.163Z",
+   "size": 1246
+  },
+  "1BHYSgRzjPjKnVlTyN7DpmpAncqrSsiiB": {
+   "path": "Community organizing/horton-freire-we-make-the-road.md",
+   "modifiedTime": "2026-12-20T05:07:55.938Z",
+   "size": 1428
+  },
+  "1fNalh4u_uttKWME7NiKdGRbA9PYrzIlR": {
+   "path": "AI generated/Research/widening-the-research.svg",
+   "modifiedTime": "2026-12-20T05:07:54.811Z",
+   "size": 4815
+  },
+  "1LHFEfsQpHK1fYc-hk-DzzuiaW6N1tuOr": {
+   "path": "AI generated/Research/widening-the-research.png",
+   "modifiedTime": "2026-12-20T05:07:53.006Z",
+   "size": 431000
+  },
+  "1c3Hagfo7gwoO_ceuFHyxQiigLxvRfd8f": {
+   "path": "AI generated/Research/widening-the-research.md",
+   "modifiedTime": "2026-12-20T05:07:05.237Z",
+   "size": 7467
+  },
+  "14u00pb8nJYwiMXAkrow5veaRyZvkr4rl": {
+   "path": "Hierarchy/full-text/beyond-majority-rule-excerpt.md",
+   "modifiedTime": "2026-12-19T21:35:11.591Z",
+   "size": 36524
+  },
+  "1jyIwszlfMd7UQUFIa6J2OnDAUl_b6ppI": {
+   "path": "Hierarchy/full-text/white-supremacy-culture-okun.md",
+   "modifiedTime": "2026-12-19T21:35:10.174Z",
+   "size": 23079
+  },
+  "1flQsyvgBpnfQM_Pu2TVcWpaLfuiOCNcS": {
+   "path": "Hierarchy/full-text/tyranny-of-structurelessness.md",
+   "modifiedTime": "2026-12-19T21:35:08.972Z",
+   "size": 31071
+  },
+  "1wGhyw4yFjofdU9YYiQh4p0Ll83vv1iyl": {
+   "path": "Hierarchy/full-text/coop-clinic-structure-and-decision-making.md",
+   "modifiedTime": "2026-12-19T21:35:07.552Z",
+   "size": 6483
+  },
+  "14xvT7ZJ1rOgH9ANX2qiDQ2t8ejpUZLqY": {
+   "path": "Hierarchy/full-text/consensus-gelderloos.md",
+   "modifiedTime": "2026-12-19T21:35:06.425Z",
+   "size": 221162
+  },
+  "1slVUHF24hC7EKsOHRCPVEESo9fxWHoY_": {
+   "path": "Hierarchy/full-text/a-consensus-handbook.md",
+   "modifiedTime": "2026-12-19T21:35:05.045Z",
+   "size": 413414
+  },
+  "1_4PDCgw2uH631JzhbHsLyLZStjshKAWo": {
+   "path": "Hierarchy/full-text/short-guide-to-consensus.md",
+   "modifiedTime": "2026-12-19T21:35:03.646Z",
+   "size": 23877
+  },
+  "1IsBo9GPXBXqeT4fAI51oOQLEaGp8uBGm": {
+   "path": "Hierarchy/full-text/pocket-guide-to-conflict-mediation.md",
+   "modifiedTime": "2026-12-19T21:35:02.247Z",
+   "size": 20095
+  },
+  "16OSu-xUCnp666qnXhmB0RWUYUGwL-tqf": {
+   "path": "Hierarchy/full-text/conflict-systems.md",
+   "modifiedTime": "2026-12-19T21:35:00.879Z",
+   "size": 42242
+  },
+  "1UVe9OcRh8we6oG-akXaTjojcQhZyOK-M": {
+   "path": "Hierarchy/full-text/navigating-conflict-in-movement-organizations.md",
+   "modifiedTime": "2026-12-19T21:34:59.474Z",
+   "size": 9690
   }
  }
 }
