@@ -23,6 +23,9 @@ Rules (Jeff, 2026-12-12):
     held back too: the site links to other people's works, it does not copy them. Folders left with only an index.md are
     dropped. In every index.md, drop lines that link to a file or folder that
     was not published, and lines in HELD.
+  * Never publish the Correspondence/ folder (2026-12-20): it holds records of
+    private emails. Records tagged `held-for-review` are held back in any
+    folder until Jeff removes the tag (he publishes drafts himself).
 """
 import os
 import re
@@ -34,7 +37,7 @@ COMMITTEE = re.compile(r"share the questions with the planning committee", re.I)
 STRIP = [re.compile(r"A draft for the planning committee to rewrite or set aside\.\s*", re.I)]
 SKIP_FILES = {"lessons-from-qscm.md"}
 SKIP_DIRS = {".obsidian", ".git", ".trash"}
-SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md", "Merge GitHub.md",
+SKIP_PATHS = {"Correspondence", "AI generated/Notes", "AI generated/Meetings", "log.md", "Merge GitHub.md",
               "Hierarchy/Unlearning hierarchy among ourselves.pdf",
               "AI generated/NewCO/what-changed-and-why.md",
               # NewCO drafts and records: held back until Jeff reviews them.
@@ -54,7 +57,7 @@ SKIP_PATHS = {"AI generated/Notes", "AI generated/Meetings", "log.md", "Merge Gi
 HELD = re.compile(r"NewCO|My writing|My%20writing|-v2\b", re.I)
 # newco-source records, and full-text web clips (tag "clippings", from the
 # Obsidian web clipper): only links to other people's works are published.
-HELD_TAG = re.compile(r"^tags:.*\bnewco-source\b|^\s*-\s*\"?clippings\"?\s*$", re.M)
+HELD_TAG = re.compile(r"^tags:.*\b(?:newco-source|held-for-review)\b|^\s*-\s*\"?clippings\"?\s*$", re.M)
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 SKIP_LINK = re.compile(r"\]\((?:\.\./)*(?:Notes|Meetings)/")
 MAX_BYTES = 20 * 1024 * 1024
