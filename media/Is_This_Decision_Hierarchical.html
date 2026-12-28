@@ -13,7 +13,8 @@ main{height:100%;max-width:1400px;margin:auto;padding:.8em 1em;display:flex;flex
 header{display:flex;align-items:center;gap:1.2em}header div{flex:1}
 h1{font-size:1.6em;line-height:1.1;margin:0 0 .2em}p{margin:0}
 button{font:600 17px system-ui,sans-serif;min-height:44px;min-width:96px;padding:0 20px;border-radius:10px;border:0;background:var(--yes);color:var(--bg);cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a{color:var(--yes);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .g{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto repeat(4,minmax(min-content,1fr));gap:.4em 1em}
 #pic{grid-column:1;grid-row:1/-1;position:relative}svg{position:absolute;inset:0;width:100%;height:100%}
 .d1{grid-column:2}.d2{grid-column:3}
@@ -32,7 +33,7 @@ text.y,circle.y{fill:var(--yes)}text.n,circle.n{fill:var(--no)}
 .tok text{fill:var(--bg)}
 </style></head><body><main id="main" class="n1">
 <header><div><h1>Is this decision hierarchical?</h1>
-<p>A group chooses a new meeting time in two ways. Ask three questions about the people who must live with each decision.</p></div>
+<p>A group chooses a new meeting time in two ways. Ask three questions about the people who must live with each decision. <a href="Where_The_Three_Questions_Come_From.html">Where the three questions come from</a></p></div>
 <button id="play">Play</button></header>
 <div class="g">
 <div id="pic"><svg id="svg" role="img" aria-label="A disc moves down past three questions. Decision 1 stops at the second question and goes to the ladder. Decision 2 passes all three and reaches the circle."></svg></div>
