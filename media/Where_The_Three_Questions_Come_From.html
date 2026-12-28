@@ -91,5 +91,5 @@ const show=i=>all('.c').forEach(c=>c.classList.toggle('now',c.classList.contains
 const fit=()=>{const over=()=>m.scrollHeight>innerHeight;
 one:for(const one of innerWidth<800?[1]:[0,1]){m.classList.toggle('one',!!one);for(let f=one?17:20;f>=(one?13:13.5);f-=.5){m.style.fontSize=f+'px';let bad=false;for(const i of one?[1,2,3,4]:[1]){show(i);bad=bad||over()}if(!bad)break one}}
 show(Math.max(row,0)+1);build();draw()};
-addEventListener('resize',fit);fit();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run(true);
+addEventListener('resize',fit);fit();run(true);
 }</script></body></html>
