@@ -83,5 +83,5 @@ $('play').onclick=()=>{if(!on){t=0;draw()}run(!on)};
 const fit=()=>{const m=$('main'),swap=()=>{m.classList.toggle('n1');m.classList.toggle('n2')},over=()=>m.scrollHeight>innerHeight+1;
 one:for(const one of innerWidth<600?[1]:[0,1]){m.classList.toggle('one',!!one);for(let f=innerWidth<860?17:20;f>=13;f-=.5){m.style.fontSize=f+'px';let bad=over();if(one&&!bad){swap();bad=over();swap()}if(!bad)break one}}
 build();draw()};
-addEventListener('resize',fit);fit();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run(true);
+addEventListener('resize',fit);fit();run(true);
 }</script></body></html>
