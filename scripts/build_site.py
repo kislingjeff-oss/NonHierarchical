@@ -77,7 +77,7 @@ def main():
             if sec == "about":  # bundle index, tools: not for the public page
                 continue
             if not name.endswith(".md"):
-                if name.endswith((".html", ".pdf")):
+                if name.endswith((".html", ".pdf", ".docx")):
                     files.append({"path": rel, "name": name, "section": sec})
                 continue
             if name == "index.md" and rel != "index.md":
