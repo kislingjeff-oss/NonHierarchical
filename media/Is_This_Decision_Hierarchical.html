@@ -76,7 +76,8 @@ for(const i in lines)$(i).classList.toggle('on',t>=lines[i][0]&&t<lines[i][1]);
 const m=$('main'),two=t>=SPLIT;if(two!==m.classList.contains('n2')){m.classList.toggle('n2',two);m.classList.toggle('n1',!two);if(m.classList.contains('one')){build();draw()}}};
 const tick=n=>{if(!on)return;t+=Math.min((n-last)/1000,.1);last=n;if(t>=END)t=0;draw();requestAnimationFrame(tick)};
 const run=v=>{on=v;$('play').textContent=v?'Pause':'Play';if(v){last=performance.now();requestAnimationFrame(tick)}};
-$('play').onclick=()=>run(!on);
+// Play always starts again from the beginning.
+$('play').onclick=()=>{if(!on){t=0;draw()}run(!on)};
 // Text gets smaller until everything fits the window. A phone shows one decision at a time.
 const fit=()=>{const m=$('main'),swap=()=>{m.classList.toggle('n1');m.classList.toggle('n2')},over=()=>m.scrollHeight>innerHeight+1;
 one:for(const one of innerWidth<600?[1]:[0,1]){m.classList.toggle('one',!!one);for(let f=innerWidth<860?17:20;f>=13;f-=.5){m.style.fontSize=f+'px';let bad=over();if(one&&!bad){swap();bad=over();swap()}if(!bad)break one}}
