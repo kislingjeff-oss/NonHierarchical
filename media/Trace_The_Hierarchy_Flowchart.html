@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trace the hierarchy flowchart</title>
-<meta name="description" content="An interactive flowchart that shows if a decision or situation is hierarchical. A person clicks any box to begin there, answers yes or no, and a gold dot follows the path to an endpoint. After the start, only the Yes and No buttons of the current question respond. Text beside the chart explains each step. Dark page with cream, green and peach boxes. Also a decision tree.">
+<meta name="description" content="An interactive flowchart that shows if a decision or situation is hierarchical. A person clicks any question to begin there, answers yes or no, and a gold dot follows the path to an endpoint. After the start, only the Yes and No buttons of the current question respond. Text beside the chart explains each step. Dark page with cream, green and peach boxes. Also a decision tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Overpass+Mono:wght@700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#14141f;--ink:#e6e5ea;--dark:#2a2a39;--line:#6d6d80;--cream:#f4eadb;--gold:#e0b354;--blue:#7ba7c7;--green:#cfe3c0;--peach:#f3cfc2;--on:#2b2420}
@@ -17,7 +17,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 
 #chart{position:relative;display:grid;grid-template-columns:1fr 1.18fr;grid-template-rows:.55fr 1.15fr .8fr 1fr 1fr 1fr .8fr;gap:clamp(22px,4.6vh,40px) clamp(48px,6vw,84px);font-size:clamp(14px,2.2vh,18px);line-height:1.25}
 #chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.n{position:relative;border:0;background:none;padding:2px 9%;font-weight:700;color:var(--ink);isolation:isolate}
+.n{position:relative;display:grid;place-content:center;text-align:center;border:0;background:none;padding:2px 9%;font-weight:700;color:var(--ink);isolation:isolate}
 .n::before,.n::after{content:"";position:absolute;z-index:-1;background:var(--e,var(--line));inset:0;border-radius:14px}
 .n::after{inset:3px;background:var(--f,var(--dark));border-radius:11px}
 .q::before,.q::after{border-radius:0;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
@@ -62,7 +62,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px}dt{font-wei
 #chart{gap:22px 46px;font-size:clamp(12.5px,2.1vw,15px)}.n{padding-inline:8%}.pill{font-size:13px;padding:3px 8px}#side{overflow:visible}}
 @media(max-width:500px){main{grid-template-rows:auto 580px auto}}
 </style></head><body><main>
-<header><h1>Is this hierarchical?</h1><p>Click any box to begin there. Then answer Yes or No at each question, and follow the gold path to an endpoint. The result describes how the situation works. It does not judge the people in it.</p></header>
+<header><h1>Is this hierarchical?</h1><p>Click any question to begin there. Then answer Yes or No at each question, and follow the gold path to an endpoint. The result describes how the situation works. It does not judge the people in it.</p></header>
 <div id="chart"><svg id="svg" aria-hidden="true"></svg></div>
 <div id="side">
 <div class="row"><label for="ex">Situation<select id="ex"></select></label><button class="btn" id="again">Start again</button></div>
@@ -94,7 +94,7 @@ const X=[
 ['A medic at a march gives instructions',{q1:'The medic tells a tired person to sit down and drink water.',w:'People wait for the medic on first aid only.',q2:'The person can ask why, and the medic explains.',q3:'The person can refuse, or can leave at any time.',q4:'The person wants the help and says yes.'}],
 ['Neighbors share a garden',{q1:'Nobody is in charge. Each neighbor cares for one bed.',w:'They talk about shared work together. The work continues when any one person is away.',q2:'People say what they think at each work day.',q3:'They change the plan each season.',q4:'Each neighbor chose to join.'}]];
 const O=['s','q1','w','n1','q2','h2','q3','h3','q4','h4','n2'];
-for(const id of O){const b=document.createElement('button');b.id=id;b.className='n '+(Q[id]?'q':E[id]?E[id].c:'');b.textContent=Q[id]?.t||E[id]?.t||'Think of one situation';b.onclick=()=>pick(id);$('chart').append(b)}
+for(const id of O){const b=document.createElement(E[id]?'div':'button');b.id=id;b.className='n '+(Q[id]?'q':E[id]?E[id].c:'');b.textContent=Q[id]?.t||E[id]?.t||'Think of one situation';if(!E[id])b.onclick=()=>pick(id);$('chart').append(b)}
 for(const q in Q)for(const a of['y','n']){const b=document.createElement('button');b.id=q+a;b.className='pill';b.textContent=a=='y'?'Yes':'No';b.setAttribute('aria-label',(a=='y'?'Yes: ':'No: ')+Q[q].t);b.onclick=()=>{if(at==q)answer(a)};$('chart').append(b)}
 $('ex').innerHTML='<option value="">My own situation</option><optgroup label="Practice examples (invented)">'+X.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'</optgroup>';
 
@@ -107,10 +107,8 @@ const open=()=>{const known=Object.fromEntries(P.map(s=>[s.q,s.a])),un=keys.filt
 for(let m=0;m<1<<un.length;m++){const a={...known};un.forEach((k,i)=>a[k]=m>>i&1?'y':'n');
 for(const k of un)if(E[end(a)].t!==E[end({...a,[k]:a[k]=='y'?'n':'y'})].t)out.add(k)}
 return un.filter(k=>out.has(k))};
-// All answers on the ways that arrive at an endpoint.
-const ways=e=>e=='n1'?['q1n','wn']:['q1y','q1n','wy',...(e=='h2'?['q2n']:e=='h3'?['q2y','q3n']:['q2y','q3y',e=='h4'?'q4n':'q4y'])];
 
-// A box responds only before the trace begins. After that, only Yes and No for the current question respond.
+// Endpoints never respond. A question responds only before the trace begins. After that, only Yes and No for the current question respond.
 const pick=id=>{if(at!='s')return;at=id=='s'?'q1':id;draw()};
 const reset=()=>{stop();P=[];at='s';draw()};
 const answer=a=>{if(busy)return;const q=at,to=Q[q][a];P.push({q,a});move(q+a,()=>{at=to;draw()})};
@@ -133,10 +131,10 @@ put('q1y',x,mid(R.q1.b,R.n1.t));put('q1n',mid(R.q1.r,R.w.l),R.q1.y);put('wy',wx,
 for(const[q,d,h]of[['q2','q3','h2'],['q3','q4','h3'],['q4','n2','h4']]){put(q+'y',x,mid(R[q].b,R[d].t));put(q+'n',mid(R[q].r,R[h].l),R[q].y)}
 draw()};
 const draw=()=>{
-const res=E[at],back=res&&!P.length,fresh=at=='s';
-const lit=new Set(back?ways(at):P.map(s=>s.q+s.a));
-const seen=new Set([at,...P.map(s=>s.q)]);if(back)for(const e of lit)seen.add(e.slice(0,-1));
-if(P[0]?.q=='q1'||at=='q1'||back)seen.add('s'),lit.add('s');
+const res=E[at],fresh=at=='s';
+const lit=new Set(P.map(s=>s.q+s.a));
+const seen=new Set([at,...P.map(s=>s.q)]);
+if(P[0]?.q=='q1'||at=='q1')seen.add('s'),lit.add('s');
 for(const i of O){const c=$(i).classList;c.toggle('lit',fresh||seen.has(i));c.toggle('now',i==at&&!fresh);$(i).disabled=!fresh}
 $('ex').disabled=!fresh;
 for(const q in Q)for(const a of['y','n']){const b=$(q+a),live=q==at&&!busy;b.classList.toggle('lit',fresh||lit.has(q+a));b.classList.toggle('live',live);b.disabled=!live}
@@ -149,18 +147,17 @@ if(busy)return;
 $('trail').innerHTML=P.map(s=>`<li><span>${Q[s.q].t}</span><b>${s.a=='y'?'Yes':'No'}</b></li>`).join('');
 const c=$('card'),x=X[$('ex').value],begin='<button class="btn go" data-go="q1">Begin at the first question</button>';
 c.className=res?res.c:'';
-if(fresh)c.innerHTML=`<h2>${x?x[0]:'Think of one situation'}</h2><p>${x?'This is a practice example. The page gives you one fact at each question.':'Pick one real decision, rule or role in a group that you know. Or choose a practice example above.'}</p><p><b>To trace a path:</b> read the question, answer yes or no, and follow the gold path. Each path ends at a green box or a peach box.</p><p>You can also click any other box to begin there. After you begin, only Yes and No respond. To begin at a different box, click “Start again.”</p>${begin}`;
+if(fresh)c.innerHTML=`<h2>${x?x[0]:'Think of one situation'}</h2><p>${x?'This is a practice example. The page gives you one fact at each question.':'Pick one real decision, rule or role in a group that you know. Or choose a practice example above.'}</p><p><b>To trace a path:</b> read the question, answer yes or no, and follow the gold path. Each path ends at a green box or a peach box.</p><p>You can also click any question to begin there. After you begin, only Yes and No respond. To begin at a different question, click “Start again.”</p>${begin}`;
 else if(Q[at])c.innerHTML=`<h2>${Q[at].t}</h2><p>${Q[at].h}</p>${x?`<p class="fact"><b>${x[0]}:</b> ${x[1][at]}</p>`:''}<div class="yn"><button class="btn go" data-a="y">Yes</button><button class="btn go" data-a="n">No</button></div><p><b>Not sure?</b> Ask the people affected. If it is not safe to ask, people cannot question it safely.</p>`;
 else{const dl='<dl>'+res.d.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')+'</dl>';
-const how=at=='n1'?'<li>Nobody holds power over the others.</li><li>Nobody waits for the same person to decide.</li>':'<li>Someone holds power, in the open or hidden.</li>'+{h2:'<li>People cannot question it safely.</li>',h3:'<li>People can question it safely.</li><li>They cannot change it or end it.</li>',h4:'<li>People can question it, and change it or end it.</li><li>They did not agree to it.</li>',n2:'<li>People can question it safely.</li><li>They can change it or end it.</li><li>They agree to it.</li>'}[at];
-c.innerHTML=`<h2>${res.t}</h2>${dl}`+(back?`<div><b>A situation arrives here when:</b><ul>${how}</ul></div>`:open().length?'<p><b>You began partway.</b> The questions that you skipped could change this result.</p>':'<p><b>This result is complete.</b>'+(P[0].q!='q1'?' The questions that you skipped cannot change it.':'')+'</p>')}
+c.innerHTML=`<h2>${res.t}</h2>${dl}`+(open().length?'<p><b>You began partway.</b> The questions that you skipped could change this result.</p>':'<p><b>This result is complete.</b>'+(P[0].q!='q1'?' The questions that you skipped cannot change it.':'')+'</p>')}
 c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
 c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>pick(b.dataset.go))};
 $('again').onclick=reset;
 $('ex').onchange=draw;
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({P:busy?P.slice(0,-1):P,at,x:$('ex').value}));
-const boot=d=>{if(d?.at&&(Q[d.at]||E[d.at])){P=d.P||[];at=d.at}if(d?.x)$('ex').value=d.x;measure()};
+const boot=d=>{if(d?.at&&(Q[d.at]||E[d.at]&&d.P?.length)){P=d.P||[];at=d.at}if(d?.x)$('ex').value=d.x;measure()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const ro=new ResizeObserver(()=>{if(busy){stop();const l=P.at(-1);at=Q[l.q][l.a]}measure()});ro.observe($('chart'));
 document.fonts?.ready.then(measure);
