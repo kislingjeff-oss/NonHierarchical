@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a Quaker meeting leaves the ladder</title>
+<meta name="description" content="An animated explanation of a Quaker meeting that changes from a hierarchy to shared decisions. Eight Friends stand in a ladder, move into a circle, speak one at a time, wait, and find one answer without a vote. The text beside the picture lights up in step. One button plays and pauses it.">
+<style>
+:root{--bg:#f7f8f5;--ink:#20302f;--line:#8a9996;--card:#fff;--yes:#19746a;--no:#b4481e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#172120;--ink:#e9efec;--line:#7d8f8b;--card:#22302e;--yes:#5cc4b4;--no:#f0925f;color-scheme:dark}}
+:root[data-theme=light]{--bg:#f7f8f5;--ink:#20302f;--line:#8a9996;--card:#fff;--yes:#19746a;--no:#b4481e;color-scheme:light}
+:root[data-theme=dark]{--bg:#172120;--ink:#e9efec;--line:#7d8f8b;--card:#22302e;--yes:#5cc4b4;--no:#f0925f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,sans-serif}
+main{height:100%;max-width:1400px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;gap:.5em}
+header{display:flex;align-items:center;gap:1em}h1{flex:1;font-size:1.45em;line-height:1.1;margin:0}
+button{font:600 17px system-ui,sans-serif;min-height:44px;min-width:96px;border-radius:10px;border:0;background:var(--yes);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.g{flex:1;min-height:0;display:grid;grid-template-columns:3fr 2fr;gap:1.2em;align-items:center}
+svg{width:100%;height:100%;min-height:0}
+.t{display:flex;flex-direction:column;gap:.3em}
+.t p{margin:0;padding:.4em .7em;border-radius:8px;border:2px solid var(--bg)}
+.t p.on{background:var(--card);border-color:var(--ink)}
+@media(max-width:799px){.g{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:.3em}.t{gap:0}.t p{padding:.22em .5em}}
+text{font:600 20px system-ui,sans-serif;fill:var(--ink)}.m{text-anchor:middle}
+.box{fill:var(--card);stroke:var(--ink);stroke-width:3}.box.off{stroke:var(--no);stroke-dasharray:7 6}
+.edge{stroke:var(--no);stroke-width:4}.ring{fill:none;stroke:var(--yes);stroke-width:5}
+.fr{fill:var(--card);stroke:var(--ink);stroke-width:3}.fr.top{fill:var(--no);stroke:var(--no)}.fr.say{fill:var(--yes);stroke:var(--yes)}.fr.ask{fill:var(--no);stroke:var(--no)}
+.spoke{stroke:var(--yes);stroke-width:7;stroke-linecap:round}.spoke.ask{stroke:var(--no)}
+.cl{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:4 5}
+.w{fill:var(--yes);stroke:var(--bg);stroke-width:2}.w.ask{fill:var(--no)}
+.hub{fill:var(--card);stroke:var(--ink);stroke-width:3}.tag circle{fill:var(--no);stroke:var(--bg);stroke-width:2}.tag text{fill:var(--bg);font-size:17px}
+</style></head><body><main id="main">
+<header><h1>How a Quaker meeting leaves the ladder</h1><button id="play">Play</button></header>
+<div class="g">
+<svg viewBox="0 0 600 440" role="img" aria-label="Eight Friends stand in a ladder with the clerk at the top, and an answer goes down to them. They move into a circle. Each Friend adds a part to the answer in the middle. One part is different, so they wait. Then all parts agree, and the task of clerk moves to another Friend."></svg>
+<div class="t">
+<p><b>A few Friends decide.</b> In this example, the clerk and two Friends agree to lend the kitchen to a food project. The others only hear the answer.</p>
+<p><b>One Friend asks a question.</b> “I clean the kitchen. Who asked me?” The meeting stops. The Friends move into a circle and put the question in the middle.</p>
+<p><b>Each Friend speaks once.</b> Nobody speaks again until the others have had a turn. The clerk listens and does not push an opinion.</p>
+<p><b>One Friend is not in unity.</b> Nobody calls a vote. The meeting waits in silence. Then it changes the plan: Friends will share the cleaning.</p>
+<p><b>The clerk says what the meeting found.</b> Friends correct the words until they can unite with them. The answer now belongs to all.</p>
+<p><b>The task of clerk moves.</b> Next time, another Friend serves. Who decides in your meeting, and who only hears the answer?</p>
+</div></div></main>
+<script>{
+// Script draws every frame, so it moves even when the device turns animations off.
+const svg=document.querySelector('svg'),$=i=>document.getElementById(i),ps=[...document.querySelectorAll('.t p')];
+const S=[0,9,19,30,40,48],END=56,C=[300,215],R=160,r=24,CLEAN=4; // step start times; circle; radius of a Friend
+// Friend 0 is the clerk. Each Friend: place in the ladder, then angle in the circle.
+const L=[[300,45],[190,175],[410,175],[60,315],[180,315],[300,315],[420,315],[540,315]],A=[-90,-135,-45,180,135,90,45,0];
+const pol=(a,d)=>[C[0]+d*Math.cos(a*Math.PI/180),C[1]+d*Math.sin(a*Math.PI/180)];
+const O=A.map(a=>pol(a,R)),E=[[0,1],[0,2],[1,3],[1,4],[1,5],[2,5],[2,6],[2,7]];
+const wedge=a=>{const p=(x,d)=>pol(x,d).join(' ');return`M${p(a-22.5,62)}A62 62 0 0 1 ${p(a+22.5,62)}L${p(a+22.5,30)}A30 30 0 0 0 ${p(a-22.5,30)}Z`};
+svg.innerHTML=`<circle class="ring" id="ring" cx="${C[0]}" cy="${C[1]}" r="${R}"/>`
++E.map((e,i)=>`<path class="edge" id="e${i}" d="M${L[e[0]]}L${L[e[1]]}"/>`).join('')
++L.map((_,i)=>`<path class="spoke" id="s${i}"/>`).join('')
++`<g id="mid">${A.map((a,i)=>`<path class="w" id="w${i}" d="${wedge(a)}"/>`).join('')}<circle class="hub" cx="${C[0]}" cy="${C[1]}" r="29"/><text class="m" id="ans" x="${C[0]}" y="${C[1]+7}"></text></g>`
++L.map((_,i)=>`<circle class="fr" id="f${i}" r="${r}"/>`).join('')
++`<circle class="cl" id="cl" r="33"/><text id="clt">Clerk</text><text class="m" id="ct">Cleans the kitchen</text>`
++E.map((_,i)=>`<g class="tag" id="g${i}"><circle r="20"/><text class="m" y="6">Yes</text></g>`).join('');
+const cl=v=>Math.max(0,Math.min(1,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+const op=(i,v)=>$(i).setAttribute('opacity',v),mv=(i,p)=>$(i).setAttribute('transform',`translate(${p})`);
+const SAY=[1,7,3,6,2,5,4],GAP=1.4,FIX=S[3]+6; // speaking order (the Friend who cleans is last); time the plan changes
+let t=0,last=0,on=false;
+const draw=()=>{
+const u=ez((t-S[1]-4)/2.5),pos=L.map((p,i)=>mix(p,O[i],u)),step=S.filter(x=>t>=x).length-1,down=2.2;
+const ask=t>=S[1]&&t<S[1]+4||t>=S[2]+.8+6*GAP&&t<FIX;
+E.forEach((e,i)=>{op('e'+i,1-ez((t-S[1]-2.5)/1.5));
+ // The answer goes down in two moves, and the group sees it twice.
+ const k=t%4.5,a=i<2?.4:down,g=t<S[1]&&k>=a&&k<a+1.4;op('g'+i,g?1:0);mv('g'+i,mix(L[e[0]],L[e[1]],ez((k-a)/1.4)))});
+op('ring',u*(step>=4?1:.3));op('mid',ez((t-S[1]-5.5)/1.2));
+const turn=ez((t-S[5]-1)/2.5),cp=u<1?pos[0]:pol(-90+45*turn,R),lab=u<1?[cp[0]+42,cp[1]+4]:[cp[0]+42,cp[1]+4-6*turn];
+mv('cl',cp);mv('clt',lab);mv('ct',mix([L[4][0],L[4][1]+50],[O[4][0]-65,O[4][1]+48],u));
+pos.forEach((p,i)=>{mv('f'+i,p);
+ const n=SAY.indexOf(i),at=n<0?S[4]+.8:S[2]+.8+n*GAP,talk=n<0?t>=at&&t<at+3:t>=at&&t<at+GAP*.8,part=t>=at+.5;
+ const mine=i===CLEAN&&ask,c=$('f'+i);
+ c.setAttribute('class','fr'+(mine?' ask':t<S[1]&&i<3?' top':talk||t>=S[4]+2?' say':''));
+ $('s'+i).setAttribute('d',`M${pol(A[i],R-r)}L${pol(A[i],R-r-(R-r-66)*ez((t-at)/.5))}`);
+ $('s'+i).setAttribute('class','spoke'+(i===CLEAN&&t<FIX?' ask':''));op('s'+i,talk?1:0);
+ op('w'+i,part?(t>=S[3]+2&&t<FIX&&i!==CLEAN?.45:1):.12);$('w'+i).setAttribute('class','w'+(i===CLEAN&&part&&t<FIX?' ask':''))});
+$('ans').textContent=t>=S[4]+1.3?'Yes':'?';
+ps.forEach((p,i)=>p.classList.toggle('on',i===step))};
+const tick=n=>{if(!on)return;t+=Math.min((n-last)/1000,.1);last=n;if(t>=END)t=0;draw();requestAnimationFrame(tick)};
+const run=v=>{on=v;$('play').textContent=v?'Pause':'Play';if(v){last=performance.now();requestAnimationFrame(tick)}};
+// Play always starts again from the beginning.
+$('play').onclick=()=>{if(!on)t=0;draw();run(!on)};
+// Text gets smaller until everything fits the window.
+const fit=()=>{const m=$('main'),small=innerWidth<800,need=small?Math.min(230,innerHeight*.3):0;
+for(let f=small?17:22;f>=13;f-=.5){m.style.fontSize=f+'px';if(m.scrollHeight<=innerHeight&&svg.getBoundingClientRect().height>=need&&document.querySelector('.t').getBoundingClientRect().bottom<=innerHeight)break}};
+addEventListener('resize',fit);fit();draw();run(true);
+}</script></body></html>
