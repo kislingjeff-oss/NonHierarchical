@@ -1,7 +1,7 @@
 {
  "_about": "Map of Google Drive file ids in OKF-non-hierarchical to paths in bundle/. The daily sync task updates it. Files over 20 MB and files named in scripts/publish_filter.py SKIP_FILES are listed but not published.",
  "drive_root_folder_id": "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj",
- "last_sync": "2026-12-20T10:48:14Z",
+ "last_sync": "2026-12-29T10:46:35Z",
  "folders": {
   "1iIwiRtNuAlszT-5aGSJqXkHyC0vE7Hkj": "",
   "1JJTlp0mPSHjs33ifgOA3ZE9Ejdwa5NNi": "AI generated",
@@ -151,8 +151,8 @@
   },
   "1fLhkPyY_qu2kS8cD7wE6M7kEKw21YCMi": {
    "path": "Community organizing/Inside Story – The Lucas Aerospace Combine Shop Stewards' Committee.md",
-   "modifiedTime": "2026-12-19T17:49:55.476Z",
-   "size": 4431
+   "modifiedTime": "2026-12-28T19:08:33.061Z",
+   "size": 4392
   },
   "1xVfveQZVk2NHm2MJ_BJiAjheEjjkj4Dz": {
    "path": "AI generated/Proposal/index.md",
@@ -895,6 +895,26 @@
    "path": "AI generated/Concepts/hierarchy-flowchart.pdf",
    "modifiedTime": "2026-12-28T04:30:57.078Z",
    "size": 73329
+  },
+  "1UtEKafk-IsYblB9dyWjk33-IQ9nosYHC": {
+   "path": "Hierarchy/Making the shift to the consensus decision-making process.md",
+   "modifiedTime": "2026-12-28T19:09:16.561Z",
+   "size": 391
+  },
+  "1vmSq3a7PrP95M0k5gvy_17gOpku8jGGI": {
+   "path": "Media/Building_Autonomous_Community_Power.png",
+   "modifiedTime": "2026-12-29T03:50:24.223Z",
+   "size": 4986553
+  },
+  "1pyT3OYwpT1UnZQQdDNHwoXrOY33wL7dq": {
+   "path": "AI generated/Concepts/hierarchy-flowchart.svg",
+   "modifiedTime": "2026-12-28T19:17:22.253Z",
+   "size": 17721
+  },
+  "1TmNUchifQXyWmA0WQUtYSp_EWxhWMfoQ": {
+   "path": "AI generated/Concepts/hierarchy-flowchart.png",
+   "modifiedTime": "2026-12-28T19:17:13.472Z",
+   "size": 611984
   }
  }
 }
